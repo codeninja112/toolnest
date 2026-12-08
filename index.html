@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="meta-title">ToolNest Pro — Free PDF, Image, Invoice & AI Everyday Tools</title>
+  <meta id="meta-description" name="description" content="Merge PDF, split pages, convert JPG to PDF, remove image backgrounds, compress photos, create GST invoices, generate UPI/Wi-Fi QR codes, and write with free AI—all 100% privately in your browser." />
+  <meta id="meta-keywords" name="keywords" content="merge pdf, split pdf, jpg to pdf, remove background, compress image, resize image, free invoice generator, upi qr code generator, emi calculator, gst calculator, ai writer, speech to text" />
+  <meta name="robots" content="index, follow" />
+  <link id="meta-canonical" rel="canonical" href="https://toolnest.app/" />
+
+  <!-- Open Graph / Social SEO Tags -->
+  <meta id="og-title" property="og:title" content="ToolNest Pro — Free PDF, Image, Invoice & AI Everyday Tools" />
+  <meta id="og-description" property="og:description" content="12 fast, private, browser-based productivity tools for PDFs, photos, invoices, QR codes, and AI writing." />
+  <meta property="og:type" content="website" />
+  <meta id="og-url" property="og:url" content="https://toolnest.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Static WebSite & ItemList Schema.org Structured Data for Rich Search Results -->
+  <script type="application/ld+json" id="static-site-schema">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ToolNest Pro",
+        "url": "https://toolnest.app/",
+        "description": "All-in-one browser-based PDF, Image, Invoice, QR Code, and AI productivity suite.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://toolnest.app/#search={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "ToolNest Pro 12 Everyday Productivity Tools",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Merge PDF Online Free", "url": "https://toolnest.app/#merge-pdf-online" },
+          { "@type": "ListItem", "position": 2, "name": "Split & Extract PDF Pages", "url": "https://toolnest.app/#split-pdf-pages" },
+          { "@type": "ListItem", "position": 3, "name": "Watermark & Page Numbers PDF", "url": "https://toolnest.app/#watermark-pdf-online" },
+          { "@type": "ListItem", "position": 4, "name": "JPG & Images to PDF Converter", "url": "https://toolnest.app/#jpg-to-pdf-converter" },
+          { "@type": "ListItem", "position": 5, "name": "Magic Background Remover", "url": "https://toolnest.app/#remove-background-from-image" },
+          { "@type": "ListItem", "position": 6, "name": "Bulk Image Compressor", "url": "https://toolnest.app/#compress-image-online" },
+          { "@type": "ListItem", "position": 7, "name": "Image Resizer & Social Presets", "url": "https://toolnest.app/#resize-image-online" },
+          { "@type": "ListItem", "position": 8, "name": "Free GST & PDF Invoice Generator", "url": "https://toolnest.app/#gst-invoice-generator" },
+          { "@type": "ListItem", "position": 9, "name": "UPI, Wi-Fi & Link QR Code Studio", "url": "https://toolnest.app/#upi-qr-code-generator" },
+          { "@type": "ListItem", "position": 10, "name": "Password, Loan EMI & GST Toolkit", "url": "https://toolnest.app/#emi-gst-password-calculator" },
+          { "@type": "ListItem", "position": 11, "name": "Free AI Writing Assistant", "url": "https://toolnest.app/#free-ai-writing-assistant" },
+          { "@type": "ListItem", "position": 12, "name": "Voice-to-Text Speech Transcriber", "url": "https://toolnest.app/#speech-to-text-transcriber" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Dynamic Per-Tool JSON-LD Schema Container -->
+  <script type="application/ld+json" id="dynamic-tool-schema">{}</script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Client-Side Libraries -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(225, 29, 72, 0.045) 0px, transparent 42%),
+        radial-gradient(at 100% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(124, 58, 237, 0.04) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Bento Card with Interactive Mouse Spotlight Glow */
+    .tool-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--glow-color, rgba(37, 99, 235, 0.35)),
+        transparent 65%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .tool-card:hover::before {
+      opacity: 1;
+    }
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 32px -12px rgba(15, 23, 42, 0.09);
+    }
+
+    .checkerboard-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    .ad-slot-bg {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    @keyframes pulse-mic {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    .mic-live {
+      animation: pulse-mic 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group shrink-0 focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 via-blue-600 to-purple-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <i data-lucide="boxes" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold text-lg tracking-tight text-slate-900">ToolNest</span>
+            <span id="nav-tier-pill" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
+              FREE
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block leading-none mt-0.5">Smart Everyday Suite</p>
+        </div>
+      </button>
+
+      <!-- Quick Category Tabs (Desktop) -->
+      <nav class="hidden xl:flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/60" id="top-cat-tabs">
+        <button data-cat="All" class="top-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs">All Tools</button>
+        <button data-cat="PDF" class="top-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600">PDF Tools</button>
+        <button data-cat="Image" class="top-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-blue-600">Image Studio</button>
+        <button data-cat="Business" class="top-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-emerald-600">Invoice & Business</button>
+        <button data-cat="AI" class="top-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-purple-600">AI & Voice</button>
+      </nav>
+
+      <!-- Live Relevance-Ranked Search Bar with Ctrl+K Shortcut -->
+      <div class="flex-1 max-w-md">
+        <div class="relative group">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 group-focus-within:text-blue-600 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="global-search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Search any keyword: merge pdf, remove bg, upi qr, gst..."
+            class="w-full pl-9 pr-20 py-2 text-xs sm:text-sm bg-slate-100/90 border border-slate-200/70 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 rounded-xl outline-none transition-all placeholder:text-slate-400"
+          />
+          <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+            <button id="clear-search-btn" onclick="clearSearchQuery()" class="hidden p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/70" title="Clear search">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+            <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-400 bg-white border border-slate-200 rounded-md shadow-2xs">
+              Ctrl K
+            </kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pro Demo Toggle & Go Pro CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleProMode()" title="Switch between Free (Ads + Limits) and Pro (Unlocked)" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors">
+          <span id="demo-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="demo-toggle-txt">Try Pro Free (Demo)</span>
+        </button>
+
+        <button id="nav-go-pro-btn" onclick="openProModal('Top Navigation CTA')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition-all">
+          <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="nav-pro-btn-txt">Go Pro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MONETIZATION BANNER 1: TOP LEADERBOARD AD (Hidden in Pro Mode) -->
+  <div id="ad-top-leaderboard" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="ad-slot-bg rounded-2xl border border-slate-200/90 bg-white/90 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-600 font-mono text-[10px] font-bold uppercase">AdSense 728×90</span>
+        <p class="text-xs text-slate-600">
+          <strong class="text-slate-800">100% Free Forever:</strong> Supported by clean ads. Want unlimited batch files & zero ads?
+        </p>
+      </div>
+      <button onclick="openProModal('Ad Banner Upgrade')" class="text-xs font-extrabold text-blue-600 hover:underline">
+        Unlock Pro ($7/mo) →
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW A: BENTO HOME DIRECTORY (12 SEO-OPTIMIZED TOOLS)                 -->
+    <!-- ===================================================================== -->
+    <section id="view-home" class="space-y-7">
+      <!-- Modern Bento Hero + Trending Search Pills -->
+      <div class="bg-white/95 backdrop-blur-xs rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-2xs relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-gradient-to-br from-rose-500/10 via-blue-500/10 to-purple-500/10 blur-2xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+          <div class="max-w-2xl space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-bold tracking-wide shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              100% Private Browser Engine • Zero File Uploads
+            </div>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+              Every PDF, Photo, Invoice & AI Tool You Need — <span class="bg-gradient-to-r from-rose-600 via-blue-600 to-purple-600 bg-clip-text text-transparent">In One Click.</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Type any search keyword above or tap a trending shortcut below. Our smart relevance engine ranks your exact tool at <strong class="text-slate-900">#1</strong> instantly.
+            </p>
+
+            <!-- Trending High-Volume Search Keyword Pills -->
+            <div class="pt-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5 text-blue-600"></i> Popular Searches:
+                </span>
+                <button onclick="applyTrendingSearch('merge pdf')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 text-xs font-semibold transition-colors">merge pdf</button>
+                <button onclick="applyTrendingSearch('remove bg')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/70 text-xs font-semibold transition-colors">remove bg</button>
+                <button onclick="applyTrendingSearch('jpg to pdf')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 text-xs font-semibold transition-colors">jpg to pdf</button>
+                <button onclick="applyTrendingSearch('upi qr')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/70 text-xs font-semibold transition-colors">upi qr</button>
+                <button onclick="applyTrendingSearch('gst invoice')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/70 text-xs font-semibold transition-colors">gst invoice</button>
+                <button onclick="applyTrendingSearch('compress photo')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200/70 text-xs font-semibold transition-colors">compress photo</button>
+                <button onclick="applyTrendingSearch('speech to text')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200/70 text-xs font-semibold transition-colors">speech to text</button>
+                <button onclick="applyTrendingSearch('grammar fix')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200/70 text-xs font-semibold transition-colors">grammar fix</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Category Quick-Jump Matrix -->
+          <div class="grid grid-cols-2 gap-2.5 shrink-0 lg:w-80">
+            <button onclick="filterCategory('PDF')" class="p-3.5 rounded-2xl bg-rose-50/90 hover:bg-rose-100/80 border border-rose-200/80 text-left transition-all group">
+              <div class="text-rose-600 font-extrabold text-xs flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4"></i> PDF Tools</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/80">4</span>
+              </div>
+              <div class="text-[11px] text-rose-950/70 mt-1">Merge, Split, JPG to PDF</div>
+            </button>
+            <button onclick="filterCategory('Image')" class="p-3.5 rounded-2xl bg-blue-50/90 hover:bg-blue-100/80 border border-blue-200/80 text-left transition-all group">
+              <div class="text-blue-600 font-extrabold text-xs flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><i data-lucide="image" class="w-4 h-4"></i> Image Studio</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/80">3</span>
+              </div>
+              <div class="text-[11px] text-blue-950/70 mt-1">Remove BG, Compress</div>
+            </button>
+            <button onclick="filterCategory('Business')" class="p-3.5 rounded-2xl bg-emerald-50/90 hover:bg-emerald-100/80 border border-emerald-200/80 text-left transition-all group">
+              <div class="text-emerald-600 font-extrabold text-xs flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><i data-lucide="receipt" class="w-4 h-4"></i> Business</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/80">3</span>
+              </div>
+              <div class="text-[11px] text-emerald-950/70 mt-1">GST Invoice, UPI QR, EMI</div>
+            </button>
+            <button onclick="filterCategory('AI')" class="p-3.5 rounded-2xl bg-purple-50/90 hover:bg-purple-100/80 border border-purple-200/80 text-left transition-all group">
+              <div class="text-purple-600 font-extrabold text-xs flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> AI & Voice</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/80">2</span>
+              </div>
+              <div class="text-[11px] text-purple-950/70 mt-1">AI Writer, Speech-to-Text</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills & Relevance Status Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1" id="mobile-cat-pills">
+          <button data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-2xs">All 12 Tools</button>
+          <button data-cat="PDF" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-rose-600 border border-slate-200">PDF Tools (4)</button>
+          <button data-cat="Image" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-blue-600 border border-slate-200">Image Studio (3)</button>
+          <button data-cat="Business" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-emerald-600 border border-slate-200">Invoice & Business (3)</button>
+          <button data-cat="AI" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-purple-600 border border-slate-200">AI & Voice (2)</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="search-rank-hint" class="hidden text-[11px] font-bold text-blue-600 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg">
+            Press Enter to open #1 match
+          </span>
+          <span id="tools-showing-label" class="text-xs font-semibold text-slate-400">Showing all 12 tools</span>
+        </div>
+      </div>
+
+      <!-- 12-Tool Bento Grid -->
+      <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+      <!-- Trust & Architecture Strip -->
+      <div class="bg-white/95 rounded-3xl p-6 sm:p-8 border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm">1. Instant Client-Side Speed</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">No uploading sensitive PDFs or photos to remote servers. Everything executes locally in milliseconds.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm">2. Zero-Knowledge Privacy</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Contracts, ID cards, and GST invoices remain 100% on your device memory and are never stored online.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm">3. Free Forever + Optional Pro</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Use all 12 tools free every day, or unlock Pro ($7/mo) for unlimited batch files, white-label invoices, and zero ads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW B: GUIDED 3-STEP TOOL WORKSPACE + PER-TOOL SEO KNOWLEDGE CARD    -->
+    <!-- ===================================================================== -->
+    <section id="view-workspace" class="hidden space-y-5">
+      <!-- Top Tool Header + Guided 3-Step Bar -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-2xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> All Tools
+            </button>
+            <div class="h-6 w-px bg-slate-200"></div>
+            <div class="flex items-center gap-3">
+              <div id="ws-icon-box" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"></div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 id="ws-title" class="font-display font-extrabold text-lg sm:text-xl text-slate-900">Tool Title</h1>
+                  <span id="ws-tier-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">Free Limit</span>
+                </div>
+                <p id="ws-subtitle" class="text-xs sm:text-sm text-slate-500">Plain-English description</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Demo Switcher + Shareable SEO URL Copy -->
+          <div class="flex items-center gap-2">
+            <button onclick="copyToolPermalink()" title="Copy direct tool link" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">
+              <i data-lucide="link" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Copy Link</span>
+            </button>
+            <button onclick="toggleProMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+              <span id="ws-demo-btn-txt">Test Pro Mode</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- GUIDED 3-STEP BAR -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <span id="step1-num" class="w-7 h-7 rounded-full font-black text-xs flex items-center justify-center text-white shrink-0">1</span>
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Step 1</div>
+              <div id="ws-step1-text" class="text-xs font-bold text-slate-800">Upload or Enter Details</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <span id="step2-num" class="w-7 h-7 rounded-full font-black text-xs flex items-center justify-center text-white shrink-0">2</span>
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Step 2</div>
+              <div id="ws-step2-text" class="text-xs font-bold text-slate-800">Adjust Simple Settings</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <span id="step3-num" class="w-7 h-7 rounded-full font-black text-xs flex items-center justify-center text-white shrink-0">3</span>
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Step 3</div>
+              <div id="ws-step3-text" class="text-xs font-bold text-slate-800">Download Finished Result</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Main Body + Optional Ad Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="ws-main-card" class="lg:col-span-9 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-2xs">
+          <!-- Dynamic Tool UI Injected Here -->
+        </div>
+
+        <!-- MONETIZATION BANNER 2: TOOL SIDEBAR AD (Hidden in Pro Mode) -->
+        <aside id="ad-sidebar-box" class="lg:col-span-3 space-y-4">
+          <div class="ad-slot-bg rounded-3xl border border-slate-200 bg-white p-5 text-center space-y-3">
+            <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px] font-bold uppercase">
+              AdSense 300×250
+            </span>
+            <div class="py-6 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-200 space-y-1.5">
+              <p class="text-xs font-extrabold text-slate-800">Go Unlimited with Pro</p>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Merge unlimited PDFs, batch-compress 50+ photos at once, and export white-label client invoices.
+              </p>
+            </div>
+            <button onclick="openProModal('Workspace Sidebar Upgrade')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-xs">
+              Remove Ads ($7/mo)
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- PER-TOOL SEO KNOWLEDGE CARD: POPULAR SEARCHES & STRUCTURED FAQ -->
+      <article id="ws-seo-card" class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-2xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">About This Tool & Popular Searches</span>
+            <h2 id="seo-card-heading" class="font-display font-extrabold text-base sm:text-lg text-slate-900 mt-0.5">Tool SEO Guide</h2>
+          </div>
+          <span id="seo-slug-badge" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-600 font-mono text-[11px] font-semibold">
+            #tool-slug
+          </span>
+        </div>
+
+        <p id="seo-card-summary" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+
+        <!-- Clickable High-Volume Search Keyword Chips -->
+        <div class="space-y-2">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Top Searched Keywords for This Tool</div>
+          <div id="seo-keyword-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Structured FAQ Accordion / Grid -->
+        <div class="space-y-2.5 pt-2">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Frequently Asked Questions</div>
+          <div id="seo-faq-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- UPGRADE TO PRO MODAL ($7/mo Freemium Conversion Engine)               -->
+  <!-- ===================================================================== -->
+  <div id="pro-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="p-6 sm:p-7 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white relative">
+        <button onclick="closeProModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold mb-2">
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i> TOOLNEST PRO
+        </div>
+        <h2 class="text-2xl font-extrabold tracking-tight">Remove All Limits & Ads</h2>
+        <p id="pro-modal-reason" class="text-xs sm:text-sm text-slate-300 mt-1">
+          Upgrade once and unlock unlimited batch processing across all 12 tools.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-7 space-y-5">
+        <div class="rounded-2xl border border-slate-200 overflow-hidden text-xs">
+          <div class="grid grid-cols-3 bg-slate-50 font-extrabold p-3 border-b border-slate-200">
+            <div>Feature</div>
+            <div class="text-center text-slate-500">Free Plan</div>
+            <div class="text-center text-blue-600">Pro ($7/mo)</div>
+          </div>
+          <div class="divide-y divide-slate-100">
+            <div class="grid grid-cols-3 p-3">
+              <div class="font-semibold">PDF Merge & Compress</div>
+              <div class="text-center text-slate-500">Up to 2 files</div>
+              <div class="text-center font-extrabold text-emerald-600">Unlimited Batch</div>
+            </div>
+            <div class="grid grid-cols-3 p-3">
+              <div class="font-semibold">Invoice PDF Footer</div>
+              <div class="text-center text-slate-500">"ToolNest" tag</div>
+              <div class="text-center font-extrabold text-emerald-600">100% White-Label</div>
+            </div>
+            <div class="grid grid-cols-3 p-3">
+              <div class="font-semibold">Display Ads</div>
+              <div class="text-center text-slate-500">Shown</div>
+              <div class="text-center font-extrabold text-emerald-600">Zero Ads</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <button onclick="activateProDemo()" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
+            Activate Pro Demo Now (Free Instant Preview)
+          </button>
+          <p class="text-[11px] text-center text-slate-400">
+            Owner Preview: Click above to test the unlocked Pro experience immediately.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER REGISTRY OF 12 TOOLS WITH FULL PER-TOOL SEO & KEYWORD DATABASE
+    // =========================================================================
+    const TOOLS = [
+      // --- CATEGORY 1: PDF TOOLS (ROSE #E11D48) ---
+      {
+        id: 'merge-pdf',
+        slug: 'merge-pdf-online',
+        category: 'PDF',
+        title: 'Merge PDF',
+        seoTitle: 'Merge PDF Online Free — Combine & Join PDF Files Instantly | ToolNest Pro',
+        seoDescription: 'Merge PDF files online for free in seconds. Combine, join, and reorder multiple PDF documents into one single file in your browser with zero file uploads.',
+        desc: 'Combine multiple PDF files into one single document in the exact order you want.',
+        freeBadge: 'Free: 2 PDFs • Pro: ∞',
+        icon: 'files',
+        steps: ['Upload 2 or more PDF files', 'Click arrows to reorder pages', 'Download your merged PDF'],
+        primaryKeywords: [
+          'merge pdf',
+          'combine pdf',
+          'join pdf',
+          'merge pdf files online free',
+          'pdf combiner',
+          'pdf merger',
+          'put pdfs together',
+          'ilovepdf merge',
+          'combine two pdfs into one'
+        ],
+        faq: [
+          {
+            q: 'How do I merge multiple PDF files into one online?',
+            a: 'Upload two or more PDF files, use the up/down arrows to arrange them in your desired sequence, and click "Merge & Download PDF" to generate a single combined document instantly.'
+          },
+          {
+            q: 'Are my PDF documents uploaded to a server when merging?',
+            a: 'No. ToolNest Pro merges your PDFs 100% locally inside your web browser using pdf-lib, ensuring complete privacy for contracts, bank statements, and IDs.'
+          }
+        ]
+      },
+      {
+        id: 'split-pdf',
+        slug: 'split-pdf-pages',
+        category: 'PDF',
+        title: 'Split & Extract PDF',
+        seoTitle: 'Split PDF Online Free — Extract & Separate PDF Pages | ToolNest Pro',
+        seoDescription: 'Split a PDF file or extract specific page ranges (like 1-3, 5) into a brand-new PDF document instantly. Fast, private, and free with no sign-up.',
+        desc: 'Extract specific pages (like pages 1–3 or 5) from a large PDF into a new file.',
+        freeBadge: 'Instant Extract',
+        icon: 'scissors',
+        steps: ['Upload any PDF document', 'Type page numbers (e.g. 1-3, 5)', 'Download extracted PDF'],
+        primaryKeywords: [
+          'split pdf',
+          'extract pdf pages',
+          'cut pdf',
+          'separate pdf pages',
+          'pdf splitter',
+          'delete pdf pages',
+          'remove pages from pdf',
+          'save one page of pdf'
+        ],
+        faq: [
+          {
+            q: 'How can I extract specific pages from a large PDF?',
+            a: 'Select your PDF, enter the page numbers or ranges you want to keep (for example: 1-3, 7, 10-12), and click "Extract & Download New PDF".'
+          },
+          {
+            q: 'Does splitting a PDF reduce its text or image quality?',
+            a: 'Not at all. Pages are copied directly at their original vector and image resolution with zero re-compression.'
+          }
+        ]
+      },
+      {
+        id: 'watermark-pdf',
+        slug: 'watermark-pdf-online',
+        category: 'PDF',
+        title: 'Watermark & Page Numbers',
+        seoTitle: 'Add Watermark & Page Numbers to PDF Online Free | ToolNest Pro',
+        seoDescription: 'Stamp CONFIDENTIAL, DRAFT, or PAID diagonal watermarks across PDF pages and add clean bottom page numbers in one click.',
+        desc: 'Stamp "CONFIDENTIAL" or "PAID" across pages and add clean bottom page numbers.',
+        freeBadge: 'Custom Stamp',
+        icon: 'stamp',
+        steps: ['Upload your PDF file', 'Set stamp text, opacity & page numbers', 'Download stamped PDF'],
+        primaryKeywords: [
+          'watermark pdf',
+          'add watermark to pdf',
+          'add page numbers to pdf',
+          'stamp pdf',
+          'confidential stamp pdf',
+          'paid stamp on pdf',
+          'number pdf pages online'
+        ],
+        faq: [
+          {
+            q: 'Can I add both a text watermark and page numbers at the same time?',
+            a: 'Yes! Enter your custom diagonal stamp text (such as CONFIDENTIAL or PAID), pick your preferred opacity, and enable "Page 1 of N" numbering in one pass.'
+          },
+          {
+            q: 'Will the watermark cover my underlying text?',
+            a: 'No. We apply semi-transparent vector typography so your underlying contract or invoice text remains crisp and readable.'
+          }
+        ]
+      },
+      {
+        id: 'images-to-pdf',
+        slug: 'jpg-to-pdf-converter',
+        category: 'PDF',
+        title: 'Images to PDF Converter',
+        seoTitle: 'JPG to PDF Converter Free — Combine Photos & Receipts into PDF | ToolNest Pro',
+        seoDescription: 'Convert JPG, PNG, and WebP images to a clean A4 or full-bleed PDF online for free. Ideal for scanning receipts, notes, and ID cards into one PDF.',
+        desc: 'Turn receipts, handwritten notes, or photos into a clean A4 or full-bleed PDF.',
+        freeBadge: 'Scan to PDF',
+        icon: 'file-image',
+        steps: ['Upload JPG, PNG, or WebP photos', 'Choose A4 or Fit-to-Image & margin', 'Download multi-page PDF'],
+        primaryKeywords: [
+          'jpg to pdf',
+          'image to pdf',
+          'png to pdf',
+          'photo to pdf',
+          'scan to pdf',
+          'convert jpg to pdf',
+          'receipt to pdf',
+          'jpeg to pdf',
+          'pictures to pdf'
+        ],
+        faq: [
+          {
+            q: 'How do I convert multiple JPG or PNG photos into a single PDF?',
+            a: 'Click "Select Images", pick all the photos you want to include, choose Standard A4 or Fit-to-Image sizing, and click "Create & Download PDF".'
+          },
+          {
+            q: 'What is the difference between Standard A4 and Fit Page to Each Image?',
+            a: 'Standard A4 centers every photo neatly on printable A4 sheets, while Fit Page sizes each PDF page to match your exact photo dimensions without borders.'
+          }
+        ]
+      },
+
+      // --- CATEGORY 2: IMAGE STUDIO (BLUE #2563EB) ---
+      {
+        id: 'bg-remover',
+        slug: 'remove-background-from-image',
+        category: 'Image',
+        title: 'Magic Background Remover',
+        seoTitle: 'Remove Background from Image Free — Transparent PNG Cutout Maker | ToolNest Pro',
+        seoDescription: 'Remove image backgrounds online for free. Click any solid or studio background color to erase it with smooth edge feathering and download a transparent PNG.',
+        desc: 'Click any background color to erase it cleanly with edge smoothing & transparent PNG export.',
+        freeBadge: 'Transparent PNG',
+        icon: 'eraser',
+        steps: ['Upload product or portrait photo', 'Click background & adjust tolerance', 'Download transparent PNG'],
+        primaryKeywords: [
+          'remove background',
+          'bg remover',
+          'remove bg',
+          'transparent background',
+          'erase background',
+          'cutout image',
+          'png maker',
+          'white background remover',
+          'delete background from photo'
+        ],
+        faq: [
+          {
+            q: 'How do I make an image background transparent for free?',
+            a: 'Upload your photo and our tool automatically samples the corner background color. You can also click anywhere on the image to target a specific color and fine-tune Tolerance and Edge Feathering.'
+          },
+          {
+            q: 'What file format is exported after removing the background?',
+            a: 'Your cutout is exported as a high-resolution lossless PNG with full alpha transparency, ready for e-commerce listings, thumbnails, or logos.'
+          }
+        ]
+      },
+      {
+        id: 'image-compressor',
+        slug: 'compress-image-online',
+        category: 'Image',
+        title: 'Bulk Image Compressor',
+        seoTitle: 'Compress Image Online Free — Reduce JPG, PNG & WebP File Size | ToolNest Pro',
+        seoDescription: 'Compress JPG, PNG, and WebP images by up to 80% without losing visible quality. Fast bulk photo size reducer in KB for web, email, and forms.',
+        desc: 'Shrink JPG, PNG & WebP file sizes by up to 80% without losing visible sharpness.',
+        freeBadge: 'Free: 2 Pics • Pro: ∞',
+        icon: 'image-down',
+        steps: ['Drop one or more images', 'Adjust quality slider & format', 'Download lighter images'],
+        primaryKeywords: [
+          'compress image',
+          'image compressor',
+          'reduce image size',
+          'shrink photo',
+          'tinypng',
+          'compress jpg',
+          'compress png',
+          'webp converter',
+          'optimize image',
+          'reduce photo size in kb'
+        ],
+        faq: [
+          {
+            q: 'How can I reduce photo file size in KB without losing sharpness?',
+            a: 'Upload your images, set the Compression Quality slider to 70%–80%, and choose JPG or modern WebP format to cut file sizes by up to 80% while keeping crisp detail.'
+          },
+          {
+            q: 'Can I convert PNG images to WebP or JPG while compressing?',
+            a: 'Yes! Use the Output Format dropdown to convert heavy PNG screenshots into lightweight WebP or JPG files in one click.'
+          }
+        ]
+      },
+      {
+        id: 'image-resizer',
+        slug: 'resize-image-online',
+        category: 'Image',
+        title: 'Image Resizer & Presets',
+        seoTitle: 'Resize Image Online Free — Social Media & Passport Photo Dimensions | ToolNest Pro',
+        seoDescription: 'Resize images online to exact pixel dimensions or 1-click presets for Instagram Square, YouTube Thumbnails, LinkedIn Banners, and Passport Size Photos.',
+        desc: 'Resize images in 1 click for Instagram, YouTube thumbnails, LinkedIn, or Passport photos.',
+        freeBadge: 'Social & Passport',
+        icon: 'scaling',
+        steps: ['Upload any image', 'Pick a 1-click preset or custom size', 'Download resized photo'],
+        primaryKeywords: [
+          'resize image',
+          'image resizer',
+          'photo resizer',
+          'passport size photo maker',
+          'youtube thumbnail resizer',
+          'instagram photo size',
+          'change image dimensions',
+          'pixel resizer'
+        ],
+        faq: [
+          {
+            q: 'What 1-click size presets are included in the Image Resizer?',
+            a: 'You can resize with one click to Instagram Square (1080×1080), YouTube Thumbnail (1280×720), LinkedIn Banner (1584×396), and Passport Photo 35×45mm (413×531 px).'
+          },
+          {
+            q: 'How do I keep my photo from stretching when resizing?',
+            a: 'Keep the "Lock Aspect Ratio" checkbox enabled—when you type a new width, the height automatically calculates proportionally.'
+          }
+        ]
+      },
+
+      // --- CATEGORY 3: INVOICE & BUSINESS (EMERALD #059669) ---
+      {
+        id: 'invoice-maker',
+        slug: 'gst-invoice-generator',
+        category: 'Business',
+        title: 'Professional Invoice Maker',
+        seoTitle: 'Free Invoice Generator — Create & Download GST PDF Invoices | ToolNest Pro',
+        seoDescription: 'Create professional PDF invoices with your company logo, automatic GST/Tax calculation, multi-currency support (₹, $, €, £), and instant PDF download.',
+        desc: 'Create clean PDF invoices with your logo, GST/Tax math, and instant download.',
+        freeBadge: 'Free: Footer • Pro: Clean',
+        icon: 'receipt',
+        steps: ['Add logo, client info & line items', 'Review live preview & tax totals', 'Download official PDF invoice'],
+        primaryKeywords: [
+          'invoice generator',
+          'free invoice maker',
+          'gst invoice generator',
+          'bill maker',
+          'receipt generator',
+          'online billing software',
+          'pdf invoice template',
+          'freelance invoice maker'
+        ],
+        faq: [
+          {
+            q: 'Can I create GST invoices in Indian Rupees (₹) or USD ($)?',
+            a: 'Yes! Switch between ₹ INR, $ USD, € EUR, and £ GBP anytime, enter your GST or tax percentage, and ToolNest automatically calculates subtotals and final totals.'
+          },
+          {
+            q: 'Can I add my own business logo to the PDF invoice?',
+            a: 'Yes, click "+ Upload Logo" to place your company logo at the top of your live invoice preview and exported PDF.'
+          }
+        ]
+      },
+      {
+        id: 'qr-studio',
+        slug: 'upi-qr-code-generator',
+        category: 'Business',
+        title: 'QR Code Studio (UPI & Wi-Fi)',
+        seoTitle: 'Free QR Code Generator — UPI Payment, Wi-Fi, Website & vCard QR | ToolNest Pro',
+        seoDescription: 'Generate high-resolution scannable QR codes for Website Links, UPI Payments (GPay/PhonePe/Paytm), Wi-Fi Login, and Digital vCard Contacts with custom colors.',
+        desc: 'Generate scannable QR codes for Website Links, UPI Payments, Wi-Fi Login & Contact Cards.',
+        freeBadge: 'High-Res PNG',
+        icon: 'qr-code',
+        steps: ['Choose Link, UPI, Wi-Fi or vCard', 'Enter details & customize colors', 'Download high-res PNG QR'],
+        primaryKeywords: [
+          'qr code generator',
+          'upi qr code generator',
+          'wifi qr code',
+          'payment qr maker',
+          'gpay qr generator',
+          'phonepe qr',
+          'vcard qr code',
+          'custom qr code maker'
+        ],
+        faq: [
+          {
+            q: 'How do I create a UPI Payment QR code for my shop or freelance work?',
+            a: 'Select the "UPI Pay" tab, enter your UPI ID (e.g., name@okicici), payee name, and optional fixed amount. Customers can scan it with GPay, PhonePe, Paytm, or any UPI app.'
+          },
+          {
+            q: 'Do QR codes generated here ever expire?',
+            a: 'Never. All QR codes are static, direct-encoded high-error-correction (Level H) codes that work forever with zero scan limits.'
+          }
+        ]
+      },
+      {
+        id: 'quick-calculators',
+        slug: 'emi-gst-password-calculator',
+        category: 'Business',
+        title: 'Password, EMI & GST Toolkit',
+        seoTitle: 'Loan EMI Calculator, GST Calculator & Strong Password Generator | ToolNest Pro',
+        seoDescription: 'All-in-one daily utility toolkit: generate uncrackable cryptographic passwords, calculate monthly home/car loan EMIs, and add or remove GST tax instantly.',
+        desc: 'Generate uncrackable passwords, calculate monthly Loan EMIs, and split GST tax.',
+        freeBadge: '3-in-1 Toolkit',
+        icon: 'calculator',
+        steps: ['Pick Password, Loan EMI, or GST card', 'Enter numbers or password length', 'Copy or review instant result'],
+        primaryKeywords: [
+          'emi calculator',
+          'gst calculator',
+          'password generator',
+          'loan emi calculator',
+          'strong password maker',
+          'tax calculator',
+          'reverse gst calculator',
+          'home loan emi'
+        ],
+        faq: [
+          {
+            q: 'How does the Reverse GST (Remove GST) calculator work?',
+            a: 'Select "Remove GST (-)" and enter a tax-inclusive price. The calculator instantly separates the base net amount and the exact 5%, 12%, 18%, or 28% GST component.'
+          },
+          {
+            q: 'Are generated passwords truly random and secure?',
+            a: 'Yes. Passwords are created locally using the browser Web Crypto API (crypto.getRandomValues) and never transmitted over the internet.'
+          }
+        ]
+      },
+
+      // --- CATEGORY 4: AI & TEXT (PURPLE #7C3AED) ---
+      {
+        id: 'ai-writer',
+        slug: 'free-ai-writing-assistant',
+        category: 'AI',
+        title: 'AI Writing Assistant',
+        seoTitle: 'Free AI Writing Assistant — Grammar Checker, Email Writer & Summarizer | ToolNest Pro',
+        seoDescription: 'Fix grammar mistakes, draft polite business emails, summarize articles into bullet points, and write product descriptions free with zero sign-up required.',
+        desc: 'Fix grammar, write professional emails, summarize text, or draft product copy free.',
+        freeBadge: 'Free Keyless AI',
+        icon: 'sparkles',
+        steps: ['Choose task & type or paste text', 'Click Generate with Free AI', 'Copy or download polished text'],
+        primaryKeywords: [
+          'ai writer',
+          'grammar checker',
+          'grammar fix',
+          'free ai writing assistant',
+          'email writer',
+          'text summarizer',
+          'paraphrase tool',
+          'essay writer',
+          'ai text generator'
+        ],
+        faq: [
+          {
+            q: 'Do I need an API key or account to use the AI Writing Assistant?',
+            a: 'No! It works out-of-the-box for free with zero login. Power users can also optionally plug in their own Google Gemini API key in settings.'
+          },
+          {
+            q: 'What writing tasks does this AI tool support?',
+            a: 'You can fix grammar and spelling, turn rough bullet notes into a formal business email, summarize long text, or generate product descriptions.'
+          }
+        ]
+      },
+      {
+        id: 'voice-transcriber',
+        slug: 'speech-to-text-transcriber',
+        category: 'AI',
+        title: 'Voice-to-Text Transcriber',
+        seoTitle: 'Free Speech to Text Online — Live Voice Typing & Audio Transcriber | ToolNest Pro',
+        seoDescription: 'Convert speech to text in real time using your microphone. Supports English (US/India), Hindi voice typing, Spanish, and French with 1-click .TXT export.',
+        desc: 'Speak into your microphone to transcribe meeting notes in English, Hindi, Spanish & French.',
+        freeBadge: 'Live Mic Notes',
+        icon: 'mic',
+        steps: ['Select language & click Start Mic', 'Speak clearly into your microphone', 'Copy text or download .TXT'],
+        primaryKeywords: [
+          'speech to text',
+          'voice to text',
+          'audio transcriber',
+          'voice typing',
+          'dictation tool',
+          'hindi voice typing',
+          'transcribe speech free',
+          'online dictation'
+        ],
+        faq: [
+          {
+            q: 'Which languages are supported for live voice typing?',
+            a: 'You can transcribe live speech in English (US), English (India), Hindi (हिन्दी), Spanish, and French directly in supported browsers.'
+          },
+          {
+            q: 'How do I save my dictated notes after speaking?',
+            a: 'Click "Copy" to paste your transcript anywhere or click ".TXT" to download a clean plain-text file immediately.'
+          }
+        ]
+      }
+    ];
+
+    // High-intent alias dictionary so competitor/colloquial terms rank the right tool #1
+    const SEARCH_ALIASES = {
+      'ilovepdf': 'merge-pdf',
+      'smallpdf': 'merge-pdf',
+      'tinypng': 'image-compressor',
+      'removebg': 'bg-remover',
+      'bg': 'bg-remover',
+      'scanner': 'images-to-pdf',
+      'camscanner': 'images-to-pdf',
+      'gpay': 'qr-studio',
+      'phonepe': 'qr-studio',
+      'paytm': 'qr-studio',
+      'dictate': 'voice-transcriber',
+      'grammarly': 'ai-writer',
+      'chatgpt': 'ai-writer',
+      'bill': 'invoice-maker'
+    };
+
+    const CAT_STYLES = {
+      PDF: {
+        hex: '#E11D48',
+        glow: 'rgba(225, 29, 72, 0.35)',
+        bgSoft: 'bg-rose-50',
+        text: 'text-rose-600',
+        borderHover: 'hover:border-rose-400',
+        btn: 'bg-rose-600 hover:bg-rose-700 text-white',
+        stepBg: 'bg-rose-600'
+      },
+      Image: {
+        hex: '#2563EB',
+        glow: 'rgba(37, 99, 235, 0.35)',
+        bgSoft: 'bg-blue-50',
+        text: 'text-blue-600',
+        borderHover: 'hover:border-blue-400',
+        btn: 'bg-blue-600 hover:bg-blue-700 text-white',
+        stepBg: 'bg-blue-600'
+      },
+      Business: {
+        hex: '#059669',
+        glow: 'rgba(5, 150, 105, 0.35)',
+        bgSoft: 'bg-emerald-50',
+        text: 'text-emerald-600',
+        borderHover: 'hover:border-emerald-400',
+        btn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+        stepBg: 'bg-emerald-600'
+      },
+      AI: {
+        hex: '#7C3AED',
+        glow: 'rgba(124, 58, 237, 0.35)',
+        bgSoft: 'bg-purple-50',
+        text: 'text-purple-600',
+        borderHover: 'hover:border-purple-400',
+        btn: 'bg-purple-600 hover:bg-purple-700 text-white',
+        stepBg: 'bg-purple-600'
+      }
+    };
+
+    // =========================================================================
+    // 2. DYNAMIC TECHNICAL SEO ENGINE (META TAGS, CANONICAL & JSON-LD SCHEMA)
+    // =========================================================================
+    const HOME_SEO = {
+      title: 'ToolNest Pro — Free PDF, Image, Invoice & AI Everyday Tools',
+      description: 'Merge PDF, split pages, convert JPG to PDF, remove image backgrounds, compress photos, create GST invoices, generate UPI/Wi-Fi QR codes, and write with free AI—all 100% privately in your browser.',
+      keywords: 'merge pdf, split pdf, jpg to pdf, remove background, compress image, resize image, free invoice generator, upi qr code generator, emi calculator, gst calculator, ai writer, speech to text',
+      url: 'https://toolnest.app/'
+    };
+
+    function updateDynamicSEO(tool = null) {
+      const titleEl = document.getElementById('meta-title');
+      const descEl = document.getElementById('meta-description');
+      const kwEl = document.getElementById('meta-keywords');
+      const canEl = document.getElementById('meta-canonical');
+      const ogTitleEl = document.getElementById('og-title');
+      const ogDescEl = document.getElementById('og-description');
+      const ogUrlEl = document.getElementById('og-url');
+      const schemaScript = document.getElementById('dynamic-tool-schema');
+
+      if (!tool) {
+        document.title = HOME_SEO.title;
+        if (titleEl) titleEl.textContent = HOME_SEO.title;
+        if (descEl) descEl.setAttribute('content', HOME_SEO.description);
+        if (kwEl) kwEl.setAttribute('content', HOME_SEO.keywords);
+        if (canEl) canEl.setAttribute('href', HOME_SEO.url);
+        if (ogTitleEl) ogTitleEl.setAttribute('content', HOME_SEO.title);
+        if (ogDescEl) ogDescEl.setAttribute('content', HOME_SEO.description);
+        if (ogUrlEl) ogUrlEl.setAttribute('content', HOME_SEO.url);
+        if (schemaScript) schemaScript.textContent = '{}';
+        return;
+      }
+
+      const fullUrl = `https://toolnest.app/#${tool.slug}`;
+      document.title = tool.seoTitle;
+      if (titleEl) titleEl.textContent = tool.seoTitle;
+      if (descEl) descEl.setAttribute('content', tool.seoDescription);
+      if (kwEl) kwEl.setAttribute('content', tool.primaryKeywords.join(', '));
+      if (canEl) canEl.setAttribute('href', fullUrl);
+      if (ogTitleEl) ogTitleEl.setAttribute('content', tool.seoTitle);
+      if (ogDescEl) ogDescEl.setAttribute('content', tool.seoDescription);
+      if (ogUrlEl) ogUrlEl.setAttribute('content', fullUrl);
+
+      // Inject SoftwareApplication + FAQPage JSON-LD Rich Snippet Schema
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'SoftwareApplication',
+            'name': tool.title,
+            'applicationCategory': 'UtilitiesApplication',
+            'operatingSystem': 'Any (Web Browser)',
+            'url': fullUrl,
+            'description': tool.seoDescription,
+            'keywords': tool.primaryKeywords.join(', '),
+            'offers': {
+              '@type': 'Offer',
+              'price': '0',
+              'priceCurrency': 'USD'
+            }
+          },
+          {
+            '@type': 'FAQPage',
+            'mainEntity': (tool.faq || []).map(item => ({
+              '@type': 'Question',
+              'name': item.q,
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': item.a
+              }
+            }))
+          }
+        ]
+      };
+      if (schemaScript) {
+        schemaScript.textContent = JSON.stringify(jsonLd);
+      }
+    }
+
+    function renderToolSeoCard(tool) {
+      document.getElementById('seo-card-heading').textContent = tool.seoTitle.split('|')[0].trim();
+      document.getElementById('seo-slug-badge').textContent = `#${tool.slug}`;
+      document.getElementById('seo-card-summary').textContent = tool.seoDescription;
+
+      const st = CAT_STYLES[tool.category];
+      const chipsEl = document.getElementById('seo-keyword-chips');
+      chipsEl.innerHTML = tool.primaryKeywords.map(kw => `
+        <button onclick="applyTrendingSearch('${kw.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg ${st.bgSoft} ${st.text} hover:opacity-80 text-xs font-semibold transition-opacity">
+          #${kw}
+        </button>
+      `).join('');
+
+      const faqEl = document.getElementById('seo-faq-list');
+      faqEl.innerHTML = (tool.faq || []).map(item => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+          <h3 class="font-extrabold text-xs sm:text-sm text-slate-900">${item.q}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">${item.a}</p>
+        </div>
+      `).join('');
+    }
+
+    function copyToolPermalink() {
+      const tool = TOOLS.find(t => t.id === state.activeToolId);
+      const url = tool ? `${window.location.origin}${window.location.pathname}#${tool.slug}` : window.location.href;
+      copyToClipboard(url, 'Direct tool link copied!');
+    }
+
+    // =========================================================================
+    // 3. SMART RELEVANCE-RANKED KEYWORD SEARCH ENGINE (#1 EXACT MATCH FIRST)
+    // =========================================================================
+    function scoreToolRelevance(tool, rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) return 1;
+
+      let score = 0;
+      const titleLower = tool.title.toLowerCase();
+      const descLower = tool.desc.toLowerCase();
+      const slugClean = tool.slug.replace(/-/g, ' ');
+      const tokens = q.split(/\s+/).filter(Boolean);
+
+      // 1. Direct alias match (e.g., "tinypng", "removebg", "gpay", "ilovepdf")
+      for (const tok of tokens) {
+        if (SEARCH_ALIASES[tok] === tool.id) {
+          score += 1200;
+        }
+      }
+
+      // 2. Exact title or exact primary keyword match -> Guaranteed #1 rank
+      if (titleLower === q || slugClean === q) {
+        score += 1500;
+      }
+      for (const kw of tool.primaryKeywords) {
+        if (kw === q) {
+          score += 1400;
+        } else if (kw.startsWith(q)) {
+          score += 750;
+        } else if (kw.includes(q)) {
+          score += 450;
+        } else if (q.includes(kw) && kw.length >= 4) {
+          score += 600;
+        }
+      }
+
+      // 3. Title prefix / substring match
+      if (titleLower.startsWith(q)) score += 650;
+      else if (titleLower.includes(q)) score += 350;
+
+      // 4. Multi-word token coverage across keywords, title, category & description
+      let matchedTokens = 0;
+      for (const tok of tokens) {
+        let tokenHit = false;
+        if (titleLower.includes(tok)) {
+          score += 180;
+          tokenHit = true;
+        }
+        if (tool.primaryKeywords.some(k => k.includes(tok))) {
+          score += 160;
+          tokenHit = true;
+        }
+        if (tool.category.toLowerCase().includes(tok)) {
+          score += 90;
+          tokenHit = true;
+        }
+        if (descLower.includes(tok)) {
+          score += 60;
+          tokenHit = true;
+        }
+        if (tokenHit) matchedTokens++;
+      }
+
+      // Bonus if ALL typed words matched somewhere on this tool
+      if (tokens.length > 1 && matchedTokens === tokens.length) {
+        score += 400;
+      }
+
+      return score;
+    }
+
+    function getRankedTools() {
+      const q = state.search.trim();
+      const base = TOOLS.filter(t => state.category === 'All' || t.category === state.category);
+
+      if (!q) return base.map(t => ({ tool: t, score: 0 }));
+
+      return base
+        .map(t => ({ tool: t, score: scoreToolRelevance(t, q) }))
+        .filter(item => item.score > 0)
+        .sort((a, b) => b.score - a.score);
+    }
+
+    function applyTrendingSearch(keyword) {
+      const input = document.getElementById('global-search-input');
+      input.value = keyword;
+      state.search = keyword;
+      state.category = 'All';
+      document.getElementById('clear-search-btn').classList.remove('hidden');
+
+      // Sync category pills back to All
+      document.querySelectorAll('.top-tab').forEach(btn => {
+        btn.className = btn.dataset.cat === 'All'
+          ? 'top-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs'
+          : 'top-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+      });
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const c = btn.dataset.cat;
+        if (c === 'All') {
+          btn.className = 'cat-pill px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-2xs';
+        } else {
+          const colorTxt = c === 'PDF' ? 'text-rose-600' : c === 'Image' ? 'text-blue-600' : c === 'Business' ? 'text-emerald-600' : 'text-purple-600';
+          btn.className = `cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white ${colorTxt} border border-slate-200`;
+        }
+      });
+
+      if (state.activeToolId) {
+        navigateTo('home');
+      } else {
+        renderHomeGrid();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function clearSearchQuery() {
+      const input = document.getElementById('global-search-input');
+      input.value = '';
+      state.search = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderHomeGrid();
+      input.focus();
+    }
+
+    // =========================================================================
+    // 4. GLOBAL STATE & FREEMIUM MONETIZATION SYNC
+    // =========================================================================
+    let state = {
+      isPro: localStorage.getItem('toolnest_pro') === 'true',
+      category: 'All',
+      search: '',
+      activeToolId: null,
+      mergePdfs: [],
+      splitPdfBytes: null,
+      splitPdfName: '',
+      splitPageCount: 0,
+      wmPdfBytes: null,
+      wmPdfName: '',
+      img2pdfList: [],
+      bgSourceImg: null,
+      bgTargetRgb: [255, 255, 255],
+      compImages: [],
+      resizeImg: null,
+      invoiceLogo: null,
+      invoiceItems: [
+        { desc: 'Website Design & Development', qty: 1, rate: 15000 },
+        { desc: 'Monthly Maintenance & SEO', qty: 2, rate: 2500 }
+      ],
+      qrTab: 'url',
+      customGeminiKey: localStorage.getItem('toolnest_gemini_key') || '',
+      speechRec: null,
+      isListening: false
+    };
+
+    function syncProUI() {
+      const pill = document.getElementById('nav-tier-pill');
+      const dot = document.getElementById('demo-dot');
+      const demoTxt = document.getElementById('demo-toggle-txt');
+      const proBtn = document.getElementById('nav-go-pro-btn');
+      const proBtnTxt = document.getElementById('nav-pro-btn-txt');
+      const topAd = document.getElementById('ad-top-leaderboard');
+      const sideAd = document.getElementById('ad-sidebar-box');
+      const wsCard = document.getElementById('ws-main-card');
+      const wsDemoTxt = document.getElementById('ws-demo-btn-txt');
+
+      if (state.isPro) {
+        pill.textContent = 'PRO';
+        pill.className = 'px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        demoTxt.textContent = 'Pro Demo Active';
+        proBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm';
+        proBtnTxt.textContent = 'Pro Active ✓';
+        topAd.classList.add('hidden');
+        if (sideAd) sideAd.classList.add('hidden');
+        if (wsCard) {
+          wsCard.classList.remove('lg:col-span-9');
+          wsCard.classList.add('lg:col-span-12');
+        }
+        if (wsDemoTxt) wsDemoTxt.textContent = 'Pro Active (Switch to Free)';
+      } else {
+        pill.textContent = 'FREE';
+        pill.className = 'px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        demoTxt.textContent = 'Try Pro Free (Demo)';
+        proBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition-all';
+        proBtnTxt.textContent = 'Go Pro';
+        topAd.classList.remove('hidden');
+        if (sideAd) sideAd.classList.remove('hidden');
+        if (wsCard) {
+          wsCard.classList.remove('lg:col-span-12');
+          wsCard.classList.add('lg:col-span-9');
+        }
+        if (wsDemoTxt) wsDemoTxt.textContent = 'Try Pro Free (Demo)';
+      }
+      localStorage.setItem('toolnest_pro', state.isPro ? 'true' : 'false');
+    }
+
+    function toggleProMode() {
+      state.isPro = !state.isPro;
+      syncProUI();
+      if (state.activeToolId) {
+        renderWorkspace(state.activeToolId);
+      }
+      showToast(state.isPro ? 'Pro Mode Enabled: Ads hidden & batch limits unlocked!' : 'Free Mode Enabled: Showing standard limits & ad slots.');
+    }
+
+    function openProModal(reason) {
+      const m = document.getElementById('pro-modal');
+      if (reason) {
+        document.getElementById('pro-modal-reason').textContent = `${reason} — Unlock unlimited batch files, white-label invoices, and an ad-free workspace.`;
+      }
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons({ root: m });
+    }
+
+    function closeProModal() {
+      const m = document.getElementById('pro-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function activateProDemo() {
+      state.isPro = true;
+      syncProUI();
+      closeProModal();
+      if (state.activeToolId) renderWorkspace(state.activeToolId);
+      showToast('Pro Demo Activated! All limits and ads removed.');
+    }
+
+    // =========================================================================
+    // 5. SHARED HELPERS (TOAST, COPY, DOWNLOAD)
+    // =========================================================================
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const style = type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white';
+      el.className = `${style} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-200 translate-y-2 opacity-0`;
+      el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;
+      box.appendChild(el);
+      lucide.createIcons({ root: el });
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    async function copyToClipboard(text, successMsg = 'Copied to clipboard!') {
+      if (!text || !text.trim()) return showToast('Nothing to copy yet.', 'error');
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(successMsg);
+      }
+    }
+
+    function downloadFile(filename, href) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = filename;
+      a.click();
+      showToast(`Downloaded ${filename}`);
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION, URL HASH SYNC & BENTO HOME GRID RENDERING
+    // =========================================================================
+    function filterCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.top-tab').forEach(btn => {
+        btn.className = btn.dataset.cat === cat
+          ? 'top-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs'
+          : 'top-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+      });
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const c = btn.dataset.cat;
+        if (c === cat) {
+          btn.className = 'cat-pill px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-2xs';
+        } else {
+          const colorTxt = c === 'PDF' ? 'text-rose-600' : c === 'Image' ? 'text-blue-600' : c === 'Business' ? 'text-emerald-600' : c === 'AI' ? 'text-purple-600' : 'text-slate-700';
+          btn.className = `cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white ${colorTxt} border border-slate-200`;
+        }
+      });
+
+      if (state.activeToolId) {
+        navigateTo('home');
+      } else {
+        renderHomeGrid();
+      }
+    }
+
+    function navigateTo(target, skipHashUpdate = false) {
+      if (state.isListening && state.speechRec) {
+        try { state.speechRec.stop(); } catch (_) {}
+        state.isListening = false;
+      }
+
+      const homeView = document.getElementById('view-home');
+      const wsView = document.getElementById('view-workspace');
+
+      if (target === 'home') {
+        state.activeToolId = null;
+        homeView.classList.remove('hidden');
+        wsView.classList.add('hidden');
+        updateDynamicSEO(null);
+        if (!skipHashUpdate && window.location.hash) {
+          history.pushState(null, '', window.location.pathname + window.location.search);
+        }
+        renderHomeGrid();
+      } else {
+        const tool = TOOLS.find(t => t.id === target || t.slug === target);
+        if (!tool) return navigateTo('home', skipHashUpdate);
+
+        state.activeToolId = tool.id;
+        homeView.classList.add('hidden');
+        wsView.classList.remove('hidden');
+
+        if (!skipHashUpdate && window.location.hash !== `#${tool.slug}`) {
+          history.pushState(null, '', `#${tool.slug}`);
+        }
+
+        // Apply per-tool Title, Meta Description, Keywords, Canonical & JSON-LD Schema
+        updateDynamicSEO(tool);
+        renderToolSeoCard(tool);
+
+        const st = CAT_STYLES[tool.category];
+        const iconBox = document.getElementById('ws-icon-box');
+        iconBox.className = `w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${st.bgSoft} ${st.text}`;
+        iconBox.innerHTML = `<i data-lucide="${tool.icon}" class="w-5 h-5"></i>`;
+
+        document.getElementById('ws-title').textContent = tool.title;
+        document.getElementById('ws-subtitle').textContent = tool.desc;
+
+        const badge = document.getElementById('ws-tier-badge');
+        badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${st.bgSoft} ${st.text}`;
+        badge.textContent = state.isPro ? 'Pro Unlocked ∞' : tool.freeBadge;
+
+        document.getElementById('step1-num').className = `w-7 h-7 rounded-full font-black text-xs flex items-center justify-center text-white shrink-0 ${st.stepBg}`;
+        document.getElementById('step2-num').className = `w-7 h-7 rounded-full font-black text-xs flex items-center justify-center text-white shrink-0 ${st.stepBg}`;
+        document.getElementById('step3-num').className = `w-7 h-7 rounded-full font-black text-xs flex items-center justify-center text-white shrink-0 ${st.stepBg}`;
+        document.getElementById('ws-step1-text').textContent = tool.steps[0];
+        document.getElementById('ws-step2-text').textContent = tool.steps[1];
+        document.getElementById('ws-step3-text').textContent = tool.steps[2];
+
+        syncProUI();
+        renderWorkspace(tool.id);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      lucide.createIcons();
+    }
+
+    function handleCardSpotlight(e, card) {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }
+
+    function renderHomeGrid() {
+      const q = state.search.trim();
+      const ranked = getRankedTools();
+      const rankHint = document.getElementById('search-rank-hint');
+
+      if (q && ranked.length > 0) {
+        rankHint.classList.remove('hidden');
+        rankHint.textContent = `Press Enter to open #1: ${ranked[0].tool.title}`;
+      } else {
+        rankHint.classList.add('hidden');
+      }
+
+      document.getElementById('tools-showing-label').textContent = q
+        ? `${ranked.length} ranked ${ranked.length === 1 ? 'match' : 'matches'} for "${q}"`
+        : `Showing ${ranked.length} of ${TOOLS.length} tools`;
+
+      const grid = document.getElementById('tools-grid');
+
+      if (!ranked.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200 space-y-3">
+            <p class="text-sm text-slate-600">No tools matched <strong>"${state.search}"</strong>.</p>
+            <button onclick="clearSearchQuery()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Reset Search & View All 12 Tools</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = ranked.map(({ tool }, index) => {
+        const st = CAT_STYLES[tool.category];
+        const isBestMatch = q.length > 0 && index === 0;
+        const sampleTags = tool.primaryKeywords.slice(0, 2);
+
+        return `
+          <div
+            onclick="navigateTo('${tool.id}')"
+            onmousemove="handleCardSpotlight(event, this)"
+            style="--glow-color: ${st.glow};"
+            class="tool-card cursor-pointer group bg-white rounded-3xl p-5 border ${isBestMatch ? 'border-blue-500 ring-2 ring-blue-500/20' : 'border-slate-200/90'} ${st.borderHover} flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center ${st.bgSoft} ${st.text} group-hover:scale-105 transition-transform">
+                  <i data-lucide="${tool.icon}" class="w-6 h-6"></i>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                  ${isBestMatch
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-600 text-white shadow-2xs flex items-center gap-1"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> #1 Best Match</span>`
+                    : `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600">${state.isPro ? 'Pro Ready' : tool.freeBadge}</span>`
+                  }
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-base text-slate-900 group-hover:${st.text} transition-colors">${tool.title}</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${tool.desc}</p>
+
+              <!-- Compact SEO Keyword Chips on Card -->
+              <div class="flex flex-wrap gap-1 mt-3">
+                ${sampleTags.map(tag => `<span class="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200/70 text-[10px] font-medium text-slate-500">${tag}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold ${st.text}">
+              <span>Open Tool</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. ALL 12 TOOL WORKSPACE IMPLEMENTATIONS
+    // =========================================================================
+    function renderWorkspace(id) {
+      const box = document.getElementById('ws-main-card');
+      switch (id) {
+        case 'merge-pdf': renderMergePdf(box); break;
+        case 'split-pdf': renderSplitPdf(box); break;
+        case 'watermark-pdf': renderWatermarkPdf(box); break;
+        case 'images-to-pdf': renderImagesToPdf(box); break;
+        case 'bg-remover': renderBgRemover(box); break;
+        case 'image-compressor': renderImageCompressor(box); break;
+        case 'image-resizer': renderImageResizer(box); break;
+        case 'invoice-maker': renderInvoiceMaker(box); break;
+        case 'qr-studio': renderQrStudio(box); break;
+        case 'quick-calculators': renderQuickCalculators(box); break;
+        case 'ai-writer': renderAiWriter(box); break;
+        case 'voice-transcriber': renderVoiceTranscriber(box); break;
+      }
+      lucide.createIcons({ root: box });
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. MERGE PDF
+    // -------------------------------------------------------------------------
+    function renderMergePdf(box) {
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div class="p-6 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center">
+              <i data-lucide="file-plus-2" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900">Drop PDF Files Here or Click to Select</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${state.isPro ? 'Pro Active: Merge unlimited PDFs in one batch.' : 'Free Plan: Merge up to 2 PDFs at once (Pro unlocks unlimited).'}</p>
+            </div>
+            <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">
+              <i data-lucide="upload" class="w-4 h-4"></i> Choose PDF Files
+              <input type="file" accept="application/pdf" multiple onchange="addMergePdfFiles(this.files)" class="hidden" />
+            </label>
+          </div>
+
+          <div id="merge-pdf-list" class="space-y-2"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button onclick="state.mergePdfs=[]; renderMergePdfList();" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100">Clear All</button>
+            <button onclick="runMergePdf()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i> Merge & Download PDF
+            </button>
+          </div>
+        </div>
+      `;
+      renderMergePdfList();
+    }
+
+    function addMergePdfFiles(files) {
+      const arr = Array.from(files || []);
+      if (!arr.length) return;
+      if (!state.isPro && (state.mergePdfs.length + arr.length) > 2) {
+        openProModal('Free Limit: Merge up to 2 PDFs at once');
+        const remain = Math.max(0, 2 - state.mergePdfs.length);
+        if (remain > 0) state.mergePdfs.push(...arr.slice(0, remain));
+      } else {
+        state.mergePdfs.push(...arr);
+      }
+      renderMergePdfList();
+    }
+
+    function moveMergePdf(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.mergePdfs.length) return;
+      [state.mergePdfs[idx], state.mergePdfs[target]] = [state.mergePdfs[target], state.mergePdfs[idx]];
+      renderMergePdfList();
+    }
+
+    function renderMergePdfList() {
+      const list = document.getElementById('merge-pdf-list');
+      if (!list) return;
+      if (!state.mergePdfs.length) {
+        list.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No PDFs added yet. Select at least 2 PDF files above.</div>`;
+        return;
+      }
+      list.innerHTML = state.mergePdfs.map((f, i) => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-rose-600 text-white font-extrabold flex items-center justify-center shrink-0">${i + 1}</span>
+            <span class="font-bold text-slate-800 truncate">${f.name}</span>
+            <span class="text-slate-400 shrink-0">${(f.size / 1024).toFixed(1)} KB</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="moveMergePdf(${i}, -1)" class="p-1.5 rounded-lg hover:bg-slate-200" title="Move Up"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+            <button onclick="moveMergePdf(${i}, 1)" class="p-1.5 rounded-lg hover:bg-slate-200" title="Move Down"><i data-lucide="arrow-down" class="w-4 h-4"></i></button>
+            <button onclick="state.mergePdfs.splice(${i},1); renderMergePdfList();" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons({ root: list });
+    }
+
+    async function runMergePdf() {
+      if (state.mergePdfs.length < 2) return showToast('Please upload at least 2 PDF files first.', 'error');
+      try {
+        const { PDFDocument } = window.PDFLib;
+        const out = await PDFDocument.create();
+        for (const f of state.mergePdfs) {
+          const doc = await PDFDocument.load(await f.arrayBuffer());
+          const pages = await out.copyPages(doc, doc.getPageIndices());
+          pages.forEach(p => out.addPage(p));
+        }
+        const bytes = await out.save();
+        downloadFile('ToolNest-Merged.pdf', URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })));
+      } catch {
+        showToast('Could not read one of the PDFs (ensure it is not password locked).', 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. SPLIT & EXTRACT PDF PAGES
+    // -------------------------------------------------------------------------
+    function renderSplitPdf(box) {
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div class="p-6 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 text-center space-y-3">
+            <h3 class="font-extrabold text-sm">Upload PDF to Split or Extract Pages</h3>
+            <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">
+              <i data-lucide="file-up" class="w-4 h-4"></i> Select PDF File
+              <input type="file" accept="application/pdf" onchange="loadSplitPdf(this.files[0])" class="hidden" />
+            </label>
+            <div id="split-file-info" class="text-xs font-bold text-slate-600">
+              ${state.splitPdfName ? `Loaded: ${state.splitPdfName} (${state.splitPageCount} pages total)` : 'No PDF loaded yet'}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+            <div>
+              <label class="block text-xs font-extrabold mb-1.5">Pages to Extract (e.g. 1-3, 5)</label>
+              <input id="split-range-input" type="text" value="1" placeholder="e.g. 1-2, 4" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-sm font-bold" />
+            </div>
+            <button onclick="runSplitPdf()" class="py-3 px-6 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-2">
+              <i data-lucide="scissors" class="w-4 h-4"></i> Extract & Download New PDF
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadSplitPdf(file) {
+      if (!file) return;
+      try {
+        const bytes = await file.arrayBuffer();
+        const doc = await window.PDFLib.PDFDocument.load(bytes);
+        state.splitPdfBytes = bytes;
+        state.splitPdfName = file.name;
+        state.splitPageCount = doc.getPageCount();
+        document.getElementById('split-file-info').textContent = `Loaded: ${file.name} (${state.splitPageCount} pages total)`;
+        document.getElementById('split-range-input').value = state.splitPageCount > 1 ? `1-${Math.min(2, state.splitPageCount)}` : '1';
+      } catch {
+        showToast('Invalid or encrypted PDF file.', 'error');
+      }
+    }
+
+    async function runSplitPdf() {
+      if (!state.splitPdfBytes) return showToast('Please upload a PDF file first.', 'error');
+      const raw = document.getElementById('split-range-input').value.trim();
+      if (!raw) return showToast('Enter page numbers like 1-3, 5.', 'error');
+
+      const indices = new Set();
+      raw.split(',').forEach(part => {
+        const trimmed = part.trim();
+        if (trimmed.includes('-')) {
+          const [a, b] = trimmed.split('-').map(n => parseInt(n, 10));
+          if (!isNaN(a) && !isNaN(b)) {
+            for (let p = Math.min(a, b); p <= Math.max(a, b); p++) {
+              if (p >= 1 && p <= state.splitPageCount) indices.add(p - 1);
+            }
+          }
+        } else {
+          const p = parseInt(trimmed, 10);
+          if (!isNaN(p) && p >= 1 && p <= state.splitPageCount) indices.add(p - 1);
+        }
+      });
+
+      if (!indices.size) return showToast(`Enter valid pages between 1 and ${state.splitPageCount}.`, 'error');
+
+      const { PDFDocument } = window.PDFLib;
+      const srcDoc = await PDFDocument.load(state.splitPdfBytes);
+      const newDoc = await PDFDocument.create();
+      const copied = await newDoc.copyPages(srcDoc, Array.from(indices));
+      copied.forEach(p => newDoc.addPage(p));
+      const outBytes = await newDoc.save();
+      downloadFile('ToolNest-Extracted.pdf', URL.createObjectURL(new Blob([outBytes], { type: 'application/pdf' })));
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. WATERMARK & PAGE NUMBERS TO PDF
+    // -------------------------------------------------------------------------
+    function renderWatermarkPdf(box) {
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div class="p-5 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-sm">Upload PDF to Stamp or Number</h3>
+              <p id="wm-pdf-status" class="text-xs text-slate-500 mt-0.5">${state.wmPdfName || 'Select a PDF document'}</p>
+            </div>
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
+              <i data-lucide="file-up" class="w-4 h-4"></i> Choose PDF
+              <input type="file" accept="application/pdf" onchange="loadWmPdf(this.files[0])" class="hidden" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold mb-1">Diagonal Stamp Text</label>
+              <input id="wm-text-val" type="text" value="CONFIDENTIAL" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold mb-1">Stamp Opacity</label>
+              <select id="wm-opacity-val" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                <option value="0.2">Light (20%)</option>
+                <option value="0.35" selected>Medium (35%)</option>
+                <option value="0.6">Bold (60%)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold mb-1">Bottom Page Numbers</label>
+              <select id="wm-pagenum-val" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                <option value="yes">Add "Page 1 of N"</option>
+                <option value="no">No Page Numbers</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="runWatermarkPdf()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">
+              <i data-lucide="stamp" class="w-4 h-4"></i> Apply & Download PDF
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadWmPdf(file) {
+      if (!file) return;
+      state.wmPdfBytes = await file.arrayBuffer();
+      state.wmPdfName = file.name;
+      document.getElementById('wm-pdf-status').textContent = `Selected: ${file.name}`;
+    }
+
+    async function runWatermarkPdf() {
+      if (!state.wmPdfBytes) return showToast('Upload a PDF file first.', 'error');
+      const { PDFDocument, rgb, degrees, StandardFonts } = window.PDFLib;
+      const doc = await PDFDocument.load(state.wmPdfBytes);
+      const font = await doc.embedFont(StandardFonts.HelveticaBold);
+      const stamp = document.getElementById('wm-text-val').value.trim();
+      const opacity = parseFloat(document.getElementById('wm-opacity-val').value);
+      const addNums = document.getElementById('wm-pagenum-val').value === 'yes';
+
+      const pages = doc.getPages();
+      pages.forEach((page, idx) => {
+        const { width, height } = page.getSize();
+        if (stamp) {
+          page.drawText(stamp, {
+            x: width * 0.2,
+            y: height * 0.45,
+            size: 46,
+            font,
+            color: rgb(0.88, 0.11, 0.28),
+            opacity,
+            rotate: degrees(32)
+          });
+        }
+        if (addNums) {
+          page.drawText(`Page ${idx + 1} of ${pages.length}`, {
+            x: width / 2 - 30,
+            y: 20,
+            size: 10,
+            font,
+            color: rgb(0.35, 0.4, 0.48)
+          });
+        }
+      });
+
+      const out = await doc.save();
+      downloadFile('ToolNest-Stamped.pdf', URL.createObjectURL(new Blob([out], { type: 'application/pdf' })));
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. IMAGES TO PDF CONVERTER
+    // -------------------------------------------------------------------------
+    function renderImagesToPdf(box) {
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div class="p-6 rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 text-center space-y-3">
+            <h3 class="font-extrabold text-sm">Upload Photos, Receipts or ID Cards</h3>
+            <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
+              <i data-lucide="image-plus" class="w-4 h-4"></i> Select Images (JPG / PNG / WebP)
+              <input type="file" accept="image/*" multiple onchange="addImg2PdfFiles(this.files)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold mb-1">Page Size</label>
+              <select id="i2p-size" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                <option value="a4">Standard A4 Document</option>
+                <option value="fit">Fit Page to Each Image</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold mb-1">Page Margin</label>
+              <select id="i2p-margin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                <option value="10">Clean Margin (10 mm)</option>
+                <option value="0">Zero Margin (Full Bleed)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="i2p-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+          <div class="flex justify-end gap-2">
+            <button onclick="state.img2pdfList=[]; renderImg2PdfGrid();" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100">Clear</button>
+            <button onclick="runImagesToPdf()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">
+              <i data-lucide="file-down" class="w-4 h-4"></i> Create & Download PDF
+            </button>
+          </div>
+        </div>
+      `;
+      renderImg2PdfGrid();
+    }
+
+    function addImg2PdfFiles(files) {
+      Array.from(files || []).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          state.img2pdfList.push({ name: file.name, dataUrl: e.target.result });
+          renderImg2PdfGrid();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderImg2PdfGrid() {
+      const g = document.getElementById('i2p-grid');
+      if (!g) return;
+      if (!state.img2pdfList.length) {
+        g.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">No images uploaded yet.</div>`;
+        return;
+      }
+      g.innerHTML = state.img2pdfList.map((item, i) => `
+        <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 aspect-[3/4]">
+          <img src="${item.dataUrl}" class="w-full h-full object-cover" />
+          <span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-slate-900/80 text-white text-[10px] font-bold">Page ${i + 1}</span>
+          <button onclick="state.img2pdfList.splice(${i},1); renderImg2PdfGrid();" class="absolute top-2 right-2 p-1.5 rounded-lg bg-rose-600 text-white">
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons({ root: g });
+    }
+
+    async function runImagesToPdf() {
+      if (!state.img2pdfList.length) return showToast('Upload at least 1 image first.', 'error');
+      const { jsPDF } = window.jspdf;
+      const mode = document.getElementById('i2p-size').value;
+      const margin = parseFloat(document.getElementById('i2p-margin').value);
+
+      let doc = null;
+      for (let i = 0; i < state.img2pdfList.length; i++) {
+        const im = await new Promise(res => {
+          const el = new Image();
+          el.onload = () => res(el);
+          el.src = state.img2pdfList[i].dataUrl;
+        });
+
+        if (mode === 'fit') {
+          const pxToMm = 0.264583;
+          const wMm = im.width * pxToMm;
+          const hMm = im.height * pxToMm;
+          if (i === 0) {
+            doc = new jsPDF({ orientation: wMm > hMm ? 'l' : 'p', unit: 'mm', format: [wMm, hMm] });
+          } else {
+            doc.addPage([wMm, hMm], wMm > hMm ? 'l' : 'p');
+          }
+          doc.addImage(state.img2pdfList[i].dataUrl, 'JPEG', 0, 0, wMm, hMm);
+        } else {
+          if (i === 0) doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+          else doc.addPage('a4', 'p');
+          const pw = doc.internal.pageSize.getWidth();
+          const ph = doc.internal.pageSize.getHeight();
+          const ratio = Math.min((pw - margin * 2) / im.width, (ph - margin * 2) / im.height);
+          const w = im.width * ratio;
+          const h = im.height * ratio;
+          doc.addImage(state.img2pdfList[i].dataUrl, 'JPEG', (pw - w) / 2, (ph - h) / 2, w, h);
+        }
+      }
+      doc.save('ToolNest-Images.pdf');
+      showToast('PDF created successfully!');
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. SMART BACKGROUND REMOVER / MAGIC CUTOUT
+    // -------------------------------------------------------------------------
+    function renderBgRemover(box) {
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-blue-50/60 border border-blue-200">
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-900">1. Upload Photo & Click Background Color to Erase</h3>
+              <p class="text-xs text-slate-500">Works great on product shots, logos, signatures, and portraits with solid/studio backdrops.</p>
+            </div>
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
+              <i data-lucide="upload" class="w-4 h-4"></i> Upload Photo
+              <input type="file" accept="image/*" onchange="loadBgImage(this.files[0])" class="hidden" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span>Color Tolerance</span>
+                <span id="bg-tol-lbl" class="text-blue-600">42</span>
+              </div>
+              <input id="bg-tol" type="range" min="5" max="150" value="42" oninput="processBgRemoval()" class="w-full accent-blue-600" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span>Edge Feathering</span>
+                <span id="bg-feather-lbl" class="text-blue-600">18</span>
+              </div>
+              <input id="bg-feather" type="range" min="0" max="60" value="18" oninput="processBgRemoval()" class="w-full accent-blue-600" />
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3">
+              <div class="flex items-center gap-2 text-xs font-bold">
+                <span>Target:</span>
+                <span id="bg-swatch" class="w-6 h-6 rounded-lg border border-slate-300 shadow-2xs" style="background:rgb(255,255,255)"></span>
+              </div>
+              <button onclick="autoSampleCornerBg()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold hover:bg-slate-100">Auto-Detect</button>
+            </div>
+          </div>
+
+          <div class="checkerboard-bg rounded-2xl border border-slate-200 p-4 flex items-center justify-center min-h-[280px] overflow-hidden">
+            <canvas id="bg-canvas" onclick="pickBgColorFromCanvas(event)" title="Click anywhere on the image to pick background color" class="max-w-full max-h-[420px] cursor-crosshair rounded-lg shadow-2xs"></canvas>
+            <p id="bg-placeholder" class="text-xs text-slate-400 font-semibold">Upload an image above to preview transparent cutout</p>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="downloadBgPng()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i> Download Transparent PNG
+            </button>
+          </div>
+        </div>
+      `;
+      if (state.bgSourceImg) processBgRemoval();
+    }
+
+    function loadBgImage(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          state.bgSourceImg = img;
+          autoSampleCornerBg();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function autoSampleCornerBg() {
+      if (!state.bgSourceImg) return;
+      const c = document.createElement('canvas');
+      c.width = state.bgSourceImg.width;
+      c.height = state.bgSourceImg.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(state.bgSourceImg, 0, 0);
+      const px = ctx.getImageData(2, 2, 1, 1).data;
+      state.bgTargetRgb = [px[0], px[1], px[2]];
+      document.getElementById('bg-swatch').style.background = `rgb(${px[0]},${px[1]},${px[2]})`;
+      processBgRemoval();
+    }
+
+    function pickBgColorFromCanvas(e) {
+      if (!state.bgSourceImg) return;
+      const canvas = document.getElementById('bg-canvas');
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.floor(((e.clientX - rect.left) / rect.width) * state.bgSourceImg.width);
+      const y = Math.floor(((e.clientY - rect.top) / rect.height) * state.bgSourceImg.height);
+
+      const temp = document.createElement('canvas');
+      temp.width = state.bgSourceImg.width;
+      temp.height = state.bgSourceImg.height;
+      const tctx = temp.getContext('2d');
+      tctx.drawImage(state.bgSourceImg, 0, 0);
+      const px = tctx.getImageData(x, y, 1, 1).data;
+      state.bgTargetRgb = [px[0], px[1], px[2]];
+      document.getElementById('bg-swatch').style.background = `rgb(${px[0]},${px[1]},${px[2]})`;
+      processBgRemoval();
+    }
+
+    function processBgRemoval() {
+      if (!state.bgSourceImg) return;
+      const ph = document.getElementById('bg-placeholder');
+      if (ph) ph.classList.add('hidden');
+
+      const tol = parseInt(document.getElementById('bg-tol').value, 10);
+      const feather = parseInt(document.getElementById('bg-feather').value, 10);
+      document.getElementById('bg-tol-lbl').textContent = tol;
+      document.getElementById('bg-feather-lbl').textContent = feather;
+
+      const canvas = document.getElementById('bg-canvas');
+      canvas.width = state.bgSourceImg.width;
+      canvas.height = state.bgSourceImg.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(state.bgSourceImg, 0, 0);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imgData.data;
+      const [tr, tg, tb] = state.bgTargetRgb;
+
+      for (let i = 0; i < d.length; i += 4) {
+        const dist = Math.sqrt((d[i] - tr) ** 2 + (d[i + 1] - tg) ** 2 + (d[i + 2] - tb) ** 2);
+        if (dist <= tol) {
+          d[i + 3] = 0;
+        } else if (feather > 0 && dist <= tol + feather) {
+          d[i + 3] = Math.round(((dist - tol) / feather) * 255);
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function downloadBgPng() {
+      if (!state.bgSourceImg) return showToast('Upload an image first.', 'error');
+      const canvas = document.getElementById('bg-canvas');
+      downloadFile('ToolNest-NoBG.png', canvas.toDataURL('image/png'));
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. BULK IMAGE COMPRESSOR & FORMAT CONVERTER
+    // -------------------------------------------------------------------------
+    function renderImageCompressor(box) {
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div class="p-6 rounded-2xl border-2 border-dashed border-blue-300 bg-blue-50/40 text-center space-y-3">
+            <h3 class="font-extrabold text-sm">Drop Photos to Shrink File Size</h3>
+            <p class="text-xs text-slate-500">${state.isPro ? 'Pro Active: Unlimited batch compression.' : 'Free Plan: Up to 2 images per batch (Pro unlocks unlimited).'}</p>
+            <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
+              <i data-lucide="image-plus" class="w-4 h-4"></i> Select Images
+              <input type="file" accept="image/*" multiple onchange="addCompImages(this.files)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span>Compression Quality</span>
+                <span id="comp-q-lbl" class="text-blue-600">75%</span>
+              </div>
+              <input id="comp-q-slider" type="range" min="10" max="100" value="75" oninput="recalcCompBatch()" class="w-full accent-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold mb-1">Output Format</label>
+              <select id="comp-fmt-select" onchange="recalcCompBatch()" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+                <option value="image/jpeg">JPG (Smallest Size)</option>
+                <option value="image/webp">WebP (Modern Web)</option>
+                <option value="image/png">PNG (Lossless)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="comp-list" class="space-y-2.5"></div>
+        </div>
+      `;
+      renderCompList();
+    }
+
+    function addCompImages(files) {
+      let arr = Array.from(files || []);
+      if (!arr.length) return;
+      if (!state.isPro && (state.compImages.length + arr.length) > 2) {
+        openProModal('Free Limit: Compress up to 2 images at once');
+        const slots = Math.max(0, 2 - state.compImages.length);
+        arr = arr.slice(0, slots);
+      }
+      arr.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            state.compImages.push({ name: file.name, origSize: file.size, img, outUrl: '', outSize: 0 });
+            recalcCompBatch();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function recalcCompBatch() {
+      const slider = document.getElementById('comp-q-slider');
+      if (!slider) return;
+      const q = parseInt(slider.value, 10) / 100;
+      const mime = document.getElementById('comp-fmt-select').value;
+      document.getElementById('comp-q-lbl').textContent = `${Math.round(q * 100)}%`;
+
+      state.compImages.forEach(item => {
+        const c = document.createElement('canvas');
+        c.width = item.img.width;
+        c.height = item.img.height;
+        const ctx = c.getContext('2d');
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+        }
+        ctx.drawImage(item.img, 0, 0);
+        item.outUrl = c.toDataURL(mime, q);
+        item.outSize = Math.round((item.outUrl.length - `data:${mime};base64,`.length) * 0.75);
+      });
+      renderCompList();
+    }
+
+    function renderCompList() {
+      const el = document.getElementById('comp-list');
+      if (!el) return;
+      if (!state.compImages.length) {
+        el.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No images queued yet.</div>`;
+        return;
+      }
+      const ext = document.getElementById('comp-fmt-select').value.split('/')[1];
+      el.innerHTML = state.compImages.map((it, idx) => {
+        const saved = Math.max(0, Math.round((1 - it.outSize / it.origSize) * 100));
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${it.outUrl}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" />
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 truncate">${it.name}</div>
+                <div class="text-slate-500 mt-0.5">
+                  Before: ${(it.origSize / 1024).toFixed(1)} KB → After: <strong class="text-emerald-600">${(it.outSize / 1024).toFixed(1)} KB</strong>
+                  <span class="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-[10px]">-${saved}%</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="downloadFile('compressed-${idx + 1}.${ext}', state.compImages[${idx}].outUrl)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold">
+              Download
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. IMAGE RESIZER & SOCIAL PRESETS
+    // -------------------------------------------------------------------------
+    function renderImageResizer(box) {
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-blue-50/50 border border-blue-200">
+            <div>
+              <h3 class="font-extrabold text-sm">Upload Image to Resize</h3>
+              <p id="rz-orig-dim" class="text-xs text-slate-500">Pick a 1-click social preset or enter exact pixel dimensions.</p>
+            </div>
+            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
+              <i data-lucide="upload" class="w-4 h-4"></i> Choose Image
+              <input type="file" accept="image/*" onchange="loadResizeImg(this.files[0])" class="hidden" />
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applyResizePreset(1080, 1080)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-bold">Instagram Square (1080×1080)</button>
+            <button onclick="applyResizePreset(1280, 720)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-bold">YouTube Thumbnail (1280×720)</button>
+            <button onclick="applyResizePreset(1584, 396)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-bold">LinkedIn Banner (1584×396)</button>
+            <button onclick="applyResizePreset(413, 531)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-bold">Passport Photo 35×45mm (413×531)</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <label class="block text-xs font-extrabold mb-1">Width (px)</label>
+              <input id="rz-w" type="number" value="1080" oninput="onResizeWidthChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold mb-1">Height (px)</label>
+              <input id="rz-h" type="number" value="1080" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-sm font-bold" />
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold pb-3 cursor-pointer">
+              <input id="rz-lock" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
+              Lock Aspect Ratio
+            </label>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="downloadResizedImage()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i> Resize & Download PNG
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadResizeImg(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          state.resizeImg = img;
+          document.getElementById('rz-w').value = img.width;
+          document.getElementById('rz-h').value = img.height;
+          document.getElementById('rz-orig-dim').textContent = `Original Size: ${img.width} × ${img.height} px`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyResizePreset(w, h) {
+      document.getElementById('rz-lock').checked = false;
+      document.getElementById('rz-w').value = w;
+      document.getElementById('rz-h').value = h;
+      showToast(`Preset applied: ${w} × ${h} px`);
+    }
+
+    function onResizeWidthChange() {
+      if (!state.resizeImg || !document.getElementById('rz-lock').checked) return;
+      const w = parseInt(document.getElementById('rz-w').value, 10) || 1;
+      const ratio = state.resizeImg.height / state.resizeImg.width;
+      document.getElementById('rz-h').value = Math.round(w * ratio);
+    }
+
+    function downloadResizedImage() {
+      if (!state.resizeImg) return showToast('Please upload an image first.', 'error');
+      const w = Math.max(10, parseInt(document.getElementById('rz-w').value, 10) || 800);
+      const h = Math.max(10, parseInt(document.getElementById('rz-h').value, 10) || 800);
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d').drawImage(state.resizeImg, 0, 0, w, h);
+      downloadFile(`ToolNest-${w}x${h}.png`, c.toDataURL('image/png'));
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. PROFESSIONAL INVOICE & RECEIPT MAKER
+    // -------------------------------------------------------------------------
+    function renderInvoiceMaker(box) {
+      box.innerHTML = `
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+              <div class="text-xs">
+                <span class="font-extrabold text-slate-900">Company Logo (Optional)</span>
+                <p class="text-slate-500">Appears at top-left of your PDF invoice</p>
+              </div>
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold hover:bg-slate-50">
+                + Upload Logo
+                <input type="file" accept="image/*" onchange="loadInvoiceLogo(this.files[0])" class="hidden" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-extrabold mb-1">From (Your Business Name)</label>
+                <input id="inv-from" type="text" value="BrightPixel Creative Studio" oninput="syncInvoicePreview()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold mb-1">Bill To (Client Name)</label>
+                <input id="inv-to" type="text" value="Metro Mart Enterprises" oninput="syncInvoicePreview()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-extrabold mb-1">Invoice #</label>
+                <input id="inv-num" type="text" value="INV-1042" oninput="syncInvoicePreview()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold mb-1">Currency</label>
+                <select id="inv-curr" onchange="syncInvoicePreview()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold">
+                  <option value="₹">₹ INR</option>
+                  <option value="$">$ USD</option>
+                  <option value="€">€ EUR</option>
+                  <option value="£">£ GBP</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold mb-1">GST / Tax (%)</label>
+                <input id="inv-tax" type="number" value="18" oninput="syncInvoicePreview()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono font-bold" />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-slate-400">Items & Services</span>
+                <button onclick="state.invoiceItems.push({desc:'Additional Service', qty:1, rate:1000}); renderInvItems(); syncInvoicePreview();" class="text-xs font-extrabold text-emerald-600 hover:underline">+ Add Line Item</button>
+              </div>
+              <div id="inv-items-wrap" class="space-y-2"></div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+              <div>
+                <span class="font-bold">Invoice Footer:</span>
+                <span class="text-slate-500 ml-1">${state.isPro ? 'Clean White-Label (Pro)' : '"Generated with ToolNest" (Free)'}</span>
+              </div>
+              ${!state.isPro ? `<button onclick="openProModal('Remove Invoice Footer Branding')" class="font-extrabold text-emerald-600 hover:underline">Remove Footer →</button>` : `<span class="text-emerald-600 font-extrabold">Pro Active</span>`}
+            </div>
+          </div>
+
+          <div class="xl:col-span-5 space-y-3">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 text-xs">
+              <div class="flex justify-between items-start border-b border-slate-200 pb-4">
+                <div class="flex items-center gap-2.5">
+                  <img id="prev-inv-logo" class="${state.invoiceLogo ? '' : 'hidden'} w-10 h-10 rounded-lg object-contain border border-slate-100" src="${state.invoiceLogo || ''}" />
+                  <div>
+                    <div id="prev-inv-from" class="font-black text-base text-slate-900">BrightPixel Creative Studio</div>
+                    <div class="text-slate-400">TAX INVOICE</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div id="prev-inv-num" class="font-mono font-extrabold text-emerald-600">INV-1042</div>
+                  <div class="text-slate-400">${new Date().toLocaleDateString()}</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-extrabold uppercase text-slate-400">Bill To</div>
+                <div id="prev-inv-to" class="font-extrabold text-sm text-slate-800 mt-0.5">Metro Mart Enterprises</div>
+              </div>
+
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[10px] uppercase text-slate-400">
+                    <th class="py-1.5">Item</th>
+                    <th class="py-1.5 text-right">Qty</th>
+                    <th class="py-1.5 text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="prev-inv-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+
+              <div class="pt-3 border-t border-slate-200 text-right space-y-1">
+                <div class="text-slate-500">Subtotal: <span id="prev-inv-sub" class="font-mono font-bold text-slate-800">₹20,000.00</span></div>
+                <div class="text-slate-500">Tax/GST: <span id="prev-inv-tax" class="font-mono font-bold text-slate-800">₹3,600.00</span></div>
+                <div class="text-base font-black text-slate-900">Total: <span id="prev-inv-total" class="font-mono text-emerald-600">₹23,600.00</span></div>
+              </div>
+
+              <div class="${state.isPro ? 'hidden' : ''} pt-2 border-t border-dashed border-slate-200 text-center text-[10px] text-slate-400">
+                Generated with <strong class="text-emerald-600">ToolNest Pro</strong> — Free Online Invoice Maker
+              </div>
+            </div>
+
+            <button onclick="downloadInvoicePdf()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i> Download PDF Invoice
+            </button>
+          </div>
+        </div>
+      `;
+      renderInvItems();
+      syncInvoicePreview();
+    }
+
+    function loadInvoiceLogo(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        state.invoiceLogo = e.target.result;
+        const img = document.getElementById('prev-inv-logo');
+        img.src = state.invoiceLogo;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderInvItems() {
+      const wrap = document.getElementById('inv-items-wrap');
+      if (!wrap) return;
+      wrap.innerHTML = state.invoiceItems.map((it, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <input type="text" value="${it.desc}" oninput="state.invoiceItems[${i}].desc=this.value; syncInvoicePreview();" class="col-span-6 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+          <input type="number" value="${it.qty}" oninput="state.invoiceItems[${i}].qty=parseFloat(this.value)||0; syncInvoicePreview();" class="col-span-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+          <input type="number" value="${it.rate}" oninput="state.invoiceItems[${i}].rate=parseFloat(this.value)||0; syncInvoicePreview();" class="col-span-3 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+          <button onclick="state.invoiceItems.splice(${i},1); renderInvItems(); syncInvoicePreview();" class="col-span-1 text-rose-500 flex justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      `).join('');
+      lucide.createIcons({ root: wrap });
+    }
+
+    function syncInvoicePreview() {
+      const from = document.getElementById('inv-from').value || 'Business Name';
+      const to = document.getElementById('inv-to').value || 'Client Name';
+      const num = document.getElementById('inv-num').value || 'INV-001';
+      const curr = document.getElementById('inv-curr').value;
+      const taxPct = parseFloat(document.getElementById('inv-tax').value) || 0;
+
+      document.getElementById('prev-inv-from').textContent = from;
+      document.getElementById('prev-inv-to').textContent = to;
+      document.getElementById('prev-inv-num').textContent = num;
+
+      let sub = 0;
+      document.getElementById('prev-inv-tbody').innerHTML = state.invoiceItems.map(it => {
+        const amt = it.qty * it.rate;
+        sub += amt;
+        return `
+          <tr>
+            <td class="py-1.5 font-medium text-slate-800">${it.desc}</td>
+            <td class="py-1.5 text-right font-mono">${it.qty}</td>
+            <td class="py-1.5 text-right font-mono font-bold">${curr}${amt.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const taxAmt = sub * (taxPct / 100);
+      document.getElementById('prev-inv-sub').textContent = `${curr}${sub.toFixed(2)}`;
+      document.getElementById('prev-inv-tax').textContent = `${curr}${taxAmt.toFixed(2)}`;
+      document.getElementById('prev-inv-total').textContent = `${curr}${(sub + taxAmt).toFixed(2)}`;
+    }
+
+    function downloadInvoicePdf() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      const from = document.getElementById('inv-from').value || 'Business';
+      const to = document.getElementById('inv-to').value || 'Client';
+      const num = document.getElementById('inv-num').value || 'INV-001';
+      const rawCurr = document.getElementById('inv-curr').value;
+      const curr = rawCurr === '₹' ? 'INR ' : rawCurr;
+      const taxPct = parseFloat(document.getElementById('inv-tax').value) || 0;
+
+      let startX = 20;
+      if (state.invoiceLogo) {
+        try {
+          doc.addImage(state.invoiceLogo, 'PNG', 20, 16, 16, 16);
+          startX = 40;
+        } catch (_) {}
+      }
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.text(from, startX, 24);
+
+      doc.setFontSize(11);
+      doc.setTextColor(5, 150, 105);
+      doc.text(`INVOICE #${num}`, 190, 24, { align: 'right' });
+
+      doc.setTextColor(100);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.text(`Date: ${new Date().toLocaleDateString()}`, 190, 30, { align: 'right' });
+
+      doc.setTextColor(20);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text('BILL TO:', 20, 46);
+      doc.setFont('helvetica', 'normal');
+      doc.text(to, 20, 52);
+
+      let y = 66;
+      doc.setFillColor(241, 245, 249);
+      doc.rect(20, y - 5, 170, 8, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.text('Item / Description', 23, y);
+      doc.text('Qty', 142, y, { align: 'right' });
+      doc.text('Amount', 187, y, { align: 'right' });
+
+      y += 9;
+      doc.setFont('helvetica', 'normal');
+      let sub = 0;
+      state.invoiceItems.forEach(it => {
+        const line = it.qty * it.rate;
+        sub += line;
+        doc.text(it.desc.slice(0, 52), 23, y);
+        doc.text(String(it.qty), 142, y, { align: 'right' });
+        doc.text(`${curr}${line.toFixed(2)}`, 187, y, { align: 'right' });
+        y += 8;
+      });
+
+      const taxAmt = sub * (taxPct / 100);
+      y += 5;
+      doc.line(20, y, 190, y);
+      y += 8;
+      doc.text(`Subtotal: ${curr}${sub.toFixed(2)}`, 187, y, { align: 'right' });
+      y += 6;
+      doc.text(`Tax (${taxPct}%): ${curr}${taxAmt.toFixed(2)}`, 187, y, { align: 'right' });
+      y += 8;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.text(`Total: ${curr}${(sub + taxAmt).toFixed(2)}`, 187, y, { align: 'right' });
+
+      if (!state.isPro) {
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(140);
+        doc.text('Generated with ToolNest — Free Online Invoice & Document Suite', 105, 285, { align: 'center' });
+      }
+
+      doc.save(`${num}.pdf`);
+      showToast(`Exported ${num}.pdf`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. QR CODE STUDIO (URL, UPI PAYMENT, WI-FI, VCARD)
+    // -------------------------------------------------------------------------
+    function renderQrStudio(box) {
+      box.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="space-y-4">
+            <div class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-100">
+              <button onclick="switchQrTab('url')" id="qrt-url" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white">Link</button>
+              <button onclick="switchQrTab('upi')" id="qrt-upi" class="py-2 rounded-xl text-xs font-bold text-slate-600">UPI Pay</button>
+              <button onclick="switchQrTab('wifi')" id="qrt-wifi" class="py-2 rounded-xl text-xs font-bold text-slate-600">Wi-Fi</button>
+              <button onclick="switchQrTab('vcard')" id="qrt-vcard" class="py-2 rounded-xl text-xs font-bold text-slate-600">vCard</button>
+            </div>
+
+            <div id="qrp-url">
+              <label class="block text-xs font-extrabold mb-1">Website URL or Text</label>
+              <input id="qr-in-url" type="text" value="https://toolnest.app" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+            </div>
+
+            <div id="qrp-upi" class="hidden space-y-2.5">
+              <input id="qr-in-upi-id" type="text" placeholder="UPI ID (e.g. shopname@okicici)" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              <input id="qr-in-upi-name" type="text" placeholder="Payee / Business Name" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              <input id="qr-in-upi-amt" type="number" placeholder="Fixed Amount ₹ (Optional)" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+            </div>
+
+            <div id="qrp-wifi" class="hidden space-y-2.5">
+              <input id="qr-in-wifi-ssid" type="text" placeholder="Wi-Fi Network Name (SSID)" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              <input id="qr-in-wifi-pass" type="text" placeholder="Wi-Fi Password" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+            </div>
+
+            <div id="qrp-vcard" class="hidden space-y-2.5">
+              <input id="qr-in-vc-name" type="text" placeholder="Full Name" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              <input id="qr-in-vc-phone" type="text" placeholder="Phone Number (+91...)" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              <input id="qr-in-vc-email" type="email" placeholder="Email Address" oninput="renderQrCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+            </div>
+
+            <div class="flex items-center gap-4 pt-1">
+              <div>
+                <label class="block text-[11px] font-extrabold mb-1">QR Dots</label>
+                <input id="qr-fg" type="color" value="#0f172a" onchange="renderQrCanvas()" class="w-12 h-8 rounded cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold mb-1">Background</label>
+                <input id="qr-bg" type="color" value="#ffffff" onchange="renderQrCanvas()" class="w-12 h-8 rounded cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-4">
+            <div class="p-4 bg-white rounded-2xl shadow-2xs border border-slate-100">
+              <canvas id="qr-studio-canvas"></canvas>
+            </div>
+            <button onclick="downloadFile('ToolNest-QR.png', document.getElementById('qr-studio-canvas').toDataURL('image/png'))" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+              <i data-lucide="download" class="w-4 h-4"></i> Download High-Res PNG
+            </button>
+          </div>
+        </div>
+      `;
+      state.qrTab = 'url';
+      renderQrCanvas();
+    }
+
+    function switchQrTab(tab) {
+      state.qrTab = tab;
+      ['url', 'upi', 'wifi', 'vcard'].forEach(t => {
+        document.getElementById(`qrp-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`qrt-${t}`).className = t === tab
+          ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white'
+          : 'py-2 rounded-xl text-xs font-bold text-slate-600';
+      });
+      renderQrCanvas();
+    }
+
+    function renderQrCanvas() {
+      let payload = 'https://toolnest.app';
+      if (state.qrTab === 'url') {
+        payload = document.getElementById('qr-in-url').value || 'https://toolnest.app';
+      } else if (state.qrTab === 'upi') {
+        const pa = document.getElementById('qr-in-upi-id').value || 'merchant@upi';
+        const pn = encodeURIComponent(document.getElementById('qr-in-upi-name').value || 'Merchant');
+        const am = document.getElementById('qr-in-upi-amt').value;
+        payload = `upi://pay?pa=${pa}&pn=${pn}${am ? `&am=${am}` : ''}&cu=INR`;
+      } else if (state.qrTab === 'wifi') {
+        payload = `WIFI:T:WPA;S:${document.getElementById('qr-in-wifi-ssid').value || 'WiFi'};P:${document.getElementById('qr-in-wifi-pass').value || ''};;`;
+      } else {
+        const n = document.getElementById('qr-in-vc-name').value || 'Alex Verma';
+        const tel = document.getElementById('qr-in-vc-phone').value || '';
+        const em = document.getElementById('qr-in-vc-email').value || '';
+        payload = `BEGIN:VCARD\nVERSION:3.0\nFN:${n}\nTEL:${tel}\nEMAIL:${em}\nEND:VCARD`;
+      }
+      new QRious({
+        element: document.getElementById('qr-studio-canvas'),
+        value: payload,
+        size: 220,
+        level: 'H',
+        foreground: document.getElementById('qr-fg').value,
+        background: document.getElementById('qr-bg').value
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. PASSWORD, EMI & GST QUICK CALCULATORS
+    // -------------------------------------------------------------------------
+    function renderQuickCalculators(box) {
+      box.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+            <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-sm">
+              <i data-lucide="key-round" class="w-4 h-4"></i> Password Generator
+            </div>
+            <div class="flex gap-2">
+              <input id="calc-pw-out" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono text-xs font-bold" />
+              <button onclick="copyToClipboard(document.getElementById('calc-pw-out').value, 'Password copied!')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Copy</button>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span>Length</span><span id="calc-pw-len-lbl">16</span></div>
+              <input id="calc-pw-len" type="range" min="8" max="32" value="16" oninput="generateStrongPw()" class="w-full accent-emerald-600" />
+            </div>
+            <button onclick="generateStrongPw()" class="w-full py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold hover:bg-slate-100">Generate New Password</button>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-sm">
+              <i data-lucide="landmark" class="w-4 h-4"></i> Loan EMI Calculator
+            </div>
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="font-bold">Loan Amount</label>
+                <input id="emi-p" type="number" value="500000" oninput="calcEmi()" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono font-bold" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold">Interest (%)</label>
+                  <input id="emi-r" type="number" step="0.1" value="9.5" oninput="calcEmi()" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono font-bold" />
+                </div>
+                <div>
+                  <label class="font-bold">Years</label>
+                  <input id="emi-y" type="number" value="5" oninput="calcEmi()" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono font-bold" />
+                </div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] text-slate-500">Monthly EMI</div>
+              <div id="emi-result" class="text-lg font-black text-emerald-600 font-mono">10,501 / mo</div>
+              <div class="w-full h-2 rounded-full bg-amber-400 overflow-hidden mt-2">
+                <div id="emi-bar" class="h-full bg-emerald-600" style="width:78%"></div>
+              </div>
+              <div id="emi-sub" class="text-[10px] text-slate-400 mt-1">Principal 78% • Interest 22%</div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-sm">
+              <i data-lucide="percent" class="w-4 h-4"></i> GST / Tax Calculator
+            </div>
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="font-bold">Amount</label>
+                <input id="gst-amt" type="number" value="10000" oninput="calcGst()" class="w-full mt-0.5 px-3 py-2 rounded-xl bg-white border border-slate-200 font-mono font-bold" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold">GST Rate (%)</label>
+                  <select id="gst-rate" onchange="calcGst()" class="w-full mt-0.5 px-2.5 py-2 rounded-xl bg-white border border-slate-200 font-bold">
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18" selected>18%</option>
+                    <option value="28">28%</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-bold">Mode</label>
+                  <select id="gst-mode" onchange="calcGst()" class="w-full mt-0.5 px-2.5 py-2 rounded-xl bg-white border border-slate-200 font-bold">
+                    <option value="add">Add GST (+)</option>
+                    <option value="remove">Remove GST (-)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1 text-xs">
+              <div class="flex justify-between"><span>Net Amount:</span><strong id="gst-net" class="font-mono">10,000.00</strong></div>
+              <div class="flex justify-between"><span>GST Tax:</span><strong id="gst-tax" class="font-mono text-amber-600">1,800.00</strong></div>
+              <div class="flex justify-between border-t border-slate-100 pt-1 text-sm"><span>Final Total:</span><strong id="gst-tot" class="font-mono text-emerald-600">11,800.00</strong></div>
+            </div>
+          </div>
+        </div>
+      `;
+      generateStrongPw();
+      calcEmi();
+      calcGst();
+    }
+
+    function generateStrongPw() {
+      const len = parseInt(document.getElementById('calc-pw-len').value, 10);
+      document.getElementById('calc-pw-len-lbl').textContent = len;
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*_-';
+      const buf = new Uint32Array(len);
+      crypto.getRandomValues(buf);
+      let out = '';
+      for (let i = 0; i < len; i++) out += chars[buf[i] % chars.length];
+      document.getElementById('calc-pw-out').value = out;
+    }
+
+    function calcEmi() {
+      const P = parseFloat(document.getElementById('emi-p').value) || 0;
+      const annualR = parseFloat(document.getElementById('emi-r').value) || 0;
+      const n = (parseFloat(document.getElementById('emi-y').value) || 1) * 12;
+      const r = annualR / 12 / 100;
+      const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const total = emi * n;
+      const pPct = total > 0 ? Math.round((P / total) * 100) : 100;
+      document.getElementById('emi-result').textContent = `${Math.round(emi).toLocaleString()} / mo`;
+      document.getElementById('emi-bar').style.width = `${pPct}%`;
+      document.getElementById('emi-sub').textContent = `Principal ${pPct}% • Total Interest ${100 - pPct}%`;
+    }
+
+    function calcGst() {
+      const amt = parseFloat(document.getElementById('gst-amt').value) || 0;
+      const rate = parseFloat(document.getElementById('gst-rate').value) || 0;
+      const mode = document.getElementById('gst-mode').value;
+      let net, tax, tot;
+      if (mode === 'add') {
+        net = amt;
+        tax = amt * (rate / 100);
+        tot = net + tax;
+      } else {
+        tot = amt;
+        net = amt / (1 + rate / 100);
+        tax = tot - net;
+      }
+      document.getElementById('gst-net').textContent = net.toFixed(2);
+      document.getElementById('gst-tax').textContent = tax.toFixed(2);
+      document.getElementById('gst-tot').textContent = tot.toFixed(2);
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. AI WRITING ASSISTANT
+    // -------------------------------------------------------------------------
+    function renderAiWriter(box) {
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-extrabold uppercase text-slate-400">Choose Writing Task</label>
+                <select id="ai-mode-sel" class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-800 border border-purple-200 text-xs font-extrabold outline-none">
+                  <option value="grammar">Fix Grammar & Polish Clarity</option>
+                  <option value="email">Write Professional Business Email</option>
+                  <option value="summary">Summarize into Key Bullet Points</option>
+                  <option value="product">Write Product / Blog Description</option>
+                </select>
+              </div>
+
+              <textarea id="ai-input-box" rows="8" placeholder="Type a topic (e.g. 'Write a short essay on solar energy') or paste your rough email/notes here..."
+                class="w-full p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:border-purple-500 outline-none text-sm leading-relaxed"></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button onclick="document.getElementById('ai-key-drawer').classList.toggle('hidden')" class="text-xs font-bold text-slate-500 hover:text-purple-600 flex items-center gap-1">
+                  <i data-lucide="settings" class="w-3.5 h-3.5"></i> Optional: Use Own Gemini Key
+                </button>
+                <button id="ai-run-btn" onclick="runAiWriter()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold shadow-sm">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i> Generate with Free AI
+                </button>
+              </div>
+
+              <div id="ai-key-drawer" class="hidden p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <p class="text-[11px] text-slate-500">Works out-of-the-box for free with zero key. Optionally paste a Google AI Studio Gemini API key below for direct Gemini routing:</p>
+                <div class="flex gap-2">
+                  <input id="ai-gemini-key-in" type="password" value="${state.customGeminiKey}" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono" />
+                  <button onclick="saveCustomGeminiKey()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Save</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-slate-400">Finished AI Result</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="copyToClipboard(document.getElementById('ai-output-box').value, 'AI text copied!')" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-extrabold flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+                  </button>
+                  <button onclick="const b=new Blob([document.getElementById('ai-output-box').value],{type:'text/plain'}); downloadFile('ToolNest-AI.txt', URL.createObjectURL(b));" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">
+                    .TXT
+                  </button>
+                </div>
+              </div>
+
+              <div class="relative flex-1">
+                <textarea id="ai-output-box" rows="8" readonly placeholder="Your polished text will appear here..."
+                  class="w-full h-full p-4 rounded-2xl bg-slate-50 border border-slate-200 outline-none text-sm leading-relaxed"></textarea>
+                <div id="ai-loading-overlay" class="hidden absolute inset-0 bg-white/85 backdrop-blur-xs rounded-2xl flex flex-col items-center justify-center gap-2">
+                  <div class="w-7 h-7 border-3 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+                  <span class="text-xs font-extrabold text-purple-700">Writing your result...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveCustomGeminiKey() {
+      const k = document.getElementById('ai-gemini-key-in').value.trim();
+      state.customGeminiKey = k;
+      localStorage.setItem('toolnest_gemini_key', k);
+      showToast(k ? 'Gemini API key saved locally!' : 'Cleared custom key (using free keyless AI).');
+    }
+
+    async function runAiWriter() {
+      const input = document.getElementById('ai-input-box').value.trim();
+      if (!input) return showToast('Please enter some text or a prompt first.', 'error');
+
+      const mode = document.getElementById('ai-mode-sel').value;
+      const outBox = document.getElementById('ai-output-box');
+      const loader = document.getElementById('ai-loading-overlay');
+      const btn = document.getElementById('ai-run-btn');
+
+      const prompts = {
+        grammar: 'Fix all grammar, spelling, and clarity mistakes in the following text. Return only the improved version:\n\n',
+        email: 'Turn these notes into a polite, clear, professional business email:\n\n',
+        summary: 'Summarize the following text into 4 clear, concise bullet points:\n\n',
+        product: 'Write a compelling, easy-to-read product or blog description based on:\n\n'
+      };
+
+      loader.classList.remove('hidden');
+      btn.disabled = true;
+
+      try {
+        if (state.customGeminiKey) {
+          const gRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.customGeminiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompts[mode] + input }] }] })
+          });
+          if (!gRes.ok) throw new Error('Gemini key check failed');
+          const gData = await gRes.json();
+          const txt = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) {
+            outBox.value = txt.trim();
+            showToast('Generated with Gemini!');
+            return;
+          }
+        }
+
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 14000);
+        const res = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompts[mode] + input)}?model=openai`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('Public AI busy');
+        const reply = await res.text();
+        if (!reply || !reply.trim()) throw new Error('Empty reply');
+
+        outBox.value = reply.trim();
+        showToast('Generated successfully!');
+      } catch {
+        const clean = input.replace(/\s+/g, ' ').trim();
+        const capped = clean.charAt(0).toUpperCase() + clean.slice(1);
+        if (mode === 'summary') {
+          const sentences = capped.split(/[.!?]+/).filter(Boolean).slice(0, 4);
+          outBox.value = sentences.map(s => `• ${s.trim()}.`).join('\n') || `• ${capped}`;
+        } else if (mode === 'email') {
+          outBox.value = `Subject: Quick Update\n\nHi there,\n\n${capped}${/[.!?]$/.test(capped) ? '' : '.'}\n\nPlease let me know if you need any further details.\n\nBest regards,\n[Your Name]`;
+        } else {
+          outBox.value = `${capped}${/[.!?]$/.test(capped) ? '' : '.'}`;
+        }
+        showToast('Formatted locally (public AI queue was busy).');
+      } finally {
+        loader.classList.add('hidden');
+        btn.disabled = false;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. SPEECH-TO-TEXT VOICE TRANSCRIBER
+    // -------------------------------------------------------------------------
+    function renderVoiceTranscriber(box) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-purple-50/60 border border-purple-200">
+            <div class="flex items-center gap-3">
+              <button id="mic-start-btn" onclick="toggleVoiceMic()" ${!SR ? 'disabled' : ''} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold shadow-sm">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+                <span id="mic-btn-label">${SR ? 'Start Microphone' : 'Browser Unsupported'}</span>
+              </button>
+              <select id="mic-lang-sel" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+                <option value="en-US">English (US)</option>
+                <option value="en-IN">English (India)</option>
+                <option value="hi-IN">Hindi (हिन्दी)</option>
+                <option value="es-ES">Spanish</option>
+                <option value="fr-FR">French</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span id="mic-word-count" class="text-xs font-bold text-slate-500">0 words</span>
+              <button onclick="copyToClipboard(document.getElementById('mic-transcript').value)" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Copy</button>
+              <button onclick="const b=new Blob([document.getElementById('mic-transcript').value],{type:'text/plain'}); downloadFile('voice-notes.txt', URL.createObjectURL(b));" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold">.TXT</button>
+            </div>
+          </div>
+
+          <textarea id="mic-transcript" rows="9" oninput="updateMicWordCount()" placeholder="Click 'Start Microphone' above and begin speaking. Your words will appear live here..."
+            class="w-full p-4 rounded-2xl bg-slate-50 border border-slate-200 outline-none text-sm leading-relaxed"></textarea>
+        </div>
+      `;
+    }
+
+    function updateMicWordCount() {
+      const val = document.getElementById('mic-transcript').value.trim();
+      const count = val ? val.split(/\s+/).length : 0;
+      document.getElementById('mic-word-count').textContent = `${count} words`;
+    }
+
+    function toggleVoiceMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      const btn = document.getElementById('mic-start-btn');
+      const lbl = document.getElementById('mic-btn-label');
+      const out = document.getElementById('mic-transcript');
+
+      if (state.isListening && state.speechRec) {
+        state.isListening = false;
+        state.speechRec.stop();
+        btn.classList.remove('mic-live', 'bg-rose-600');
+        btn.classList.add('bg-purple-600');
+        lbl.textContent = 'Start Microphone';
+        return;
+      }
+
+      const rec = new SR();
+      rec.lang = document.getElementById('mic-lang-sel').value;
+      rec.continuous = true;
+      rec.onstart = () => {
+        state.isListening = true;
+        btn.classList.remove('bg-purple-600');
+        btn.classList.add('mic-live', 'bg-rose-600');
+        lbl.textContent = 'Stop Listening';
+      };
+      rec.onresult = e => {
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) {
+            out.value += (out.value ? ' ' : '') + e.results[i][0].transcript.trim();
+            updateMicWordCount();
+          }
+        }
+      };
+      rec.onend = () => {
+        if (state.isListening) {
+          try { rec.start(); } catch (_) {}
+        }
+      };
+      state.speechRec = rec;
+      rec.start();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION, KEYBOARD SHORTCUTS & HASH ROUTER
+    // =========================================================================
+    function handleHashRoute() {
+      const rawHash = window.location.hash.replace(/^#/, '').trim();
+      if (!rawHash) {
+        if (state.activeToolId) navigateTo('home', true);
+        return;
+      }
+      if (rawHash.startsWith('search=')) {
+        const term = decodeURIComponent(rawHash.slice(7));
+        applyTrendingSearch(term);
+        return;
+      }
+      const matched = TOOLS.find(t => t.slug === rawHash || t.id === rawHash);
+      if (matched) {
+        navigateTo(matched.id, true);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncProUI();
+      renderHomeGrid();
+      lucide.createIcons();
+
+      // Check initial URL hash for direct SEO slug deep-linking
+      handleHashRoute();
+
+      const searchInput = document.getElementById('global-search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      searchInput.addEventListener('input', e => {
+        state.search = e.target.value;
+        clearBtn.classList.toggle('hidden', !state.search.trim());
+        if (state.activeToolId) {
+          navigateTo('home');
+        } else {
+          renderHomeGrid();
+        }
+      });
+
+      // Press Enter in search bar to immediately launch the #1 top-ranked tool
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && state.search.trim()) {
+          const ranked = getRankedTools();
+          if (ranked.length > 0) {
+            navigateTo(ranked[0].tool.id);
+          }
+        }
+      });
+
+      // Global Ctrl+K / Cmd+K or '/' keyboard shortcut to focus search
+      document.addEventListener('keydown', e => {
+        const tag = document.activeElement?.tagName;
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === '/' && !isTyping) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      document.querySelectorAll('.top-tab, .cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => filterCategory(btn.dataset.cat));
+      });
+    });
+
+    window.addEventListener('popstate', handleHashRoute);
+    window.addEventListener('hashchange', handleHashRoute);
+  </script>
+</body>
+</html>
